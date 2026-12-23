@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Informe anual HyS TOSUD 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Manrope:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#08131d);--ink:light-dark(#0c1a26,#e9eef2);--mute:light-dark(#5b6b78,#93a4b2);
+--line:light-dark(#dfe5ea,#1f3142);--soft:light-dark(#f3f6f8,#0e1d2a);
+--brand:#002e5f;--brand2:#005395;--acc:#3376aa;--on:#ffffff;
+--pos:light-dark(#1b7f52,#3fbf85);--neg:light-dark(#d4561a,#f0813f);
+--gap:light-dark(#8a97a2,#7d8d9a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:56px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+h2{font-size:clamp(32px,4.6vw,52px);max-width:18ch}
+h3{font-size:22px;line-height:1.2}
+p{margin:0}
+img{max-width:100%}
+.band{min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:clamp(24px,4vw,48px);padding-block:clamp(56px,8vw,110px);padding-left:max(6vw,16px);padding-right:max(6vw,16px);border-top:1px solid var(--line)}
+.wrap{width:100%;max-width:1240px;margin-inline:auto;display:flex;flex-direction:column;gap:clamp(24px,4vw,48px)}
+.dark{background:var(--brand);color:var(--on);border:0}
+.dark .lede,.dark .k small{color:#b9cbd9}
+.kick{font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.kick b{font-family:Newsreader,serif;font-weight:400;font-size:18px;color:var(--ink)}
+.dark .kick,.dark .kick b{color:#b9cbd9}
+.lede{font-size:clamp(17px,1.5vw,19px);color:var(--mute);max-width:62ch}
+.grid{display:grid;gap:clamp(16px,2.4vw,32px);grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.two{display:grid;gap:clamp(24px,4vw,64px);grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));align-items:start}
+.k{border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:6px}
+.dark .k{border-color:#2c5677}
+.k .n{font-weight:300;font-size:clamp(40px,5vw,68px);line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.k small{font-size:14px;color:var(--mute)}
+.k.big .n{font-size:clamp(56px,8vw,112px)}
+.up{color:var(--pos)}.down{color:var(--neg)}
+/* placeholder */
+.gap{display:inline-flex;align-items:center;font:600 13px/1.3 Manrope,sans-serif;letter-spacing:0;color:var(--gap);border:1.5px dashed currentColor;border-radius:6px;padding:6px 10px;background:repeating-linear-gradient(135deg,transparent 0 6px,color-mix(in srgb,var(--gap) 10%,transparent) 6px 12px);max-width:100%;vertical-align:middle}
+.dark .gap{color:#9fb6c8}
+.k .n .gap{font-size:13px}
+.ph{position:relative;border-radius:4px;overflow:hidden;background:linear-gradient(160deg,#30475a,#122636);color:#cfdbe5;display:flex;align-items:flex-end;padding:16px;min-height:220px}
+.ph::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 14px,rgba(255,255,255,.04) 14px 28px)}
+.ph span{position:relative;z-index:1;font-size:13px;font-weight:600;border:1.5px dashed rgba(255,255,255,.5);border-radius:6px;padding:6px 10px}
+/* nav */
+nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:20px;padding:10px max(6vw,16px);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.logo{flex:none;font:700 15px Manrope,sans-serif;letter-spacing:.02em;white-space:nowrap;display:flex;gap:8px;align-items:center}
+.logo img{height:22px;width:auto;background:#fff;border-radius:3px;padding:2px 4px;box-sizing:content-box}.logo span{font-weight:400;color:var(--mute)}@media(max-width:700px){.logo span{display:none}}
+.scroll{overflow-x:auto;display:flex;gap:18px;scrollbar-width:none}
+.scroll a{flex:none;color:var(--mute);text-decoration:none;font-size:14px;padding:8px 0}
+.scroll a:hover,.scroll a:focus-visible{color:var(--ink)}
+/* hero */
+.kpis{display:grid;gap:18px 28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+.kpis .n{font-size:clamp(34px,3.6vw,48px)}
+/* timeline */
+.tl{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
+.tl article{flex:0 0 min(78vw,300px);scroll-snap-align:start;display:flex;flex-direction:column;gap:10px}
+.tl .ph{min-height:180px}
+.tl .num{font-family:Newsreader,serif;font-size:40px;line-height:1;color:var(--brand2)}
+:root[data-theme=dark] .tl .num{color:#7fb2d9}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .tl .num{color:#7fb2d9}}
+.tl dl{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;margin:0;font-size:14px}
+.tl dt{color:var(--mute)}.tl dd{margin:0}
+.ctl{display:flex;gap:10px}
+button{font:600 15px Manrope,sans-serif;min-height:44px;min-width:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--brand2);outline-offset:2px}
+/* charts */
+.chart{display:flex;flex-direction:column;gap:14px}
+.chart h3{max-width:30ch}
+.cols{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;align-items:end;height:240px;border-bottom:1px solid var(--line)}
+.cols div{height:100%;display:flex;flex-direction:column;justify-content:flex-end}
+.cols i{display:block}
+.cols .sk{height:100%;background:repeating-linear-gradient(135deg,transparent 0 5px,color-mix(in srgb,var(--gap) 18%,transparent) 5px 10px);border-radius:2px 2px 0 0}
+.mlab{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;font-size:13px;color:var(--mute);text-align:center}
+.leg{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;color:var(--mute)}
+.leg span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;background:var(--c)}
+.rows{display:flex;flex-direction:column;gap:12px}
+.row{display:grid;grid-template-columns:minmax(90px,160px) 1fr;gap:12px;align-items:center;font-size:14px}
+.bar{height:22px;border-radius:2px;background:repeating-linear-gradient(135deg,transparent 0 5px,color-mix(in srgb,var(--gap) 18%,transparent) 5px 10px)}
+.note{font-size:14px;color:var(--mute);max-width:70ch}
+.mx{display:grid;grid-template-columns:minmax(150px,1.6fr) repeat(12,minmax(26px,1fr));gap:3px;min-width:620px;font-size:13px}
+.mx span{color:var(--mute);text-align:center}.mx b{font-weight:400;padding:4px 8px 4px 0;line-height:1.25}
+.mx i{display:block;min-height:26px;border-radius:2px;background:var(--soft)}.mx i.on{background:var(--brand2)}
+.gal{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}.gal .ph{min-height:200px}.gal .ph:first-child{grid-column:1/-1;min-height:340px}
+.shot{margin:0;display:flex;flex-direction:column;gap:10px}.shot img{width:100%;border-radius:8px;border:1px solid var(--line);box-shadow:0 30px 60px -40px rgba(0,30,60,.5)}.shot figcaption{font-size:14px;color:var(--mute)}
+.phone img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.feat{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}.feat li{padding-left:22px;position:relative}.feat li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;border-radius:50%;background:var(--brand2)}
+.mods{display:grid;gap:2px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));background:var(--line);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.mods div{background:var(--bg);padding:18px;display:flex;flex-direction:column;gap:6px}.mods b{font-weight:600}.mods small{font-size:13px;color:var(--mute)}
+.talks{display:grid;gap:clamp(16px,2vw,28px);grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.talks article{display:flex;flex-direction:column;gap:10px}.talks img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:4px;border:1px solid var(--line)}
+.talks .who{font-size:14px;color:var(--mute)}.talks .tags{display:flex;flex-wrap:wrap;gap:6px}.talks .tags span{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:2px 10px}.talks .tags .vrt{background:var(--brand2);border-color:var(--brand2);color:#fff}
+.ofi{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));align-items:start}@media(min-width:800px){.ofi{grid-template-columns:1.9fr 1fr}}.ofi img{aspect-ratio:3/4;object-fit:cover}.ofi .hero-vr img{aspect-ratio:auto}
+.stu{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}.stu figure:first-child{grid-column:1/-1}.stu img{aspect-ratio:4/3;object-fit:cover}.stu figure:first-child img{aspect-ratio:16/8}
+#obravid{width:100%;display:block;border-radius:6px;aspect-ratio:16/9;background:#001a36}
+.vrph{display:grid;grid-template-columns:1.4fr 1fr;gap:12px;align-items:start}.vrph img{aspect-ratio:3/4;object-fit:cover}.vrph figure:first-child img{aspect-ratio:4/3.9}
+.vr{display:grid;gap:clamp(20px,3vw,40px);grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.app{display:flex;flex-direction:column;gap:14px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}.tabs button{flex:none}.tabs button[aria-selected=true]{background:var(--brand);color:#fff;border-color:var(--brand)}
+.browser{border-radius:10px;overflow:hidden;border:1px solid var(--line);box-shadow:0 40px 80px -40px rgba(0,30,60,.55);background:#fff}
+.browser .bar{display:flex;align-items:center;gap:6px;padding:10px 14px;background:#e9edf1;color:#5b6b78;font-size:13px}.browser .bar i{width:10px;height:10px;border-radius:50%;background:#c3ccd4}.browser .bar span{margin-left:10px;background:#fff;border-radius:6px;padding:2px 12px;flex:1;max-width:420px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.browser img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.phones{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}.phones .phone{width:100%;border-width:8px;border-radius:28px}.phones .phone:nth-child(2){margin-top:48px}
+.cover{position:relative;min-height:calc(100svh - 50px);display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:#001a36}
+.cover .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%;animation:kb 24s ease-out both}
+.cover .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,26,54,.94) 0%,rgba(0,46,95,.78) 42%,rgba(0,46,95,.25) 75%,rgba(0,46,95,.1)),linear-gradient(0deg,rgba(0,20,42,.9) 0%,transparent 45%)}
+.cover .in{position:relative;z-index:1;width:100%;max-width:1240px;margin:0 auto;padding:clamp(40px,7vw,96px) max(6vw,16px) clamp(32px,5vw,64px);display:flex;flex-direction:column;gap:22px}
+.cover .in>*{animation:up 1s cubic-bezier(.2,.7,.2,1) both}.cover .in>:nth-child(2){animation-delay:.1s}.cover .in>:nth-child(3){animation-delay:.2s}.cover .in>:nth-child(4){animation-delay:.35s}.cover .in>:nth-child(5){animation-delay:.5s}
+.wlogo{width:clamp(130px,14vw,190px);height:auto}
+.cover .kick,.cover .kick b{color:#c9d8e6}
+.cover h1{font-size:clamp(46px,7vw,100px);line-height:.98;max-width:12ch;letter-spacing:-.01em}
+.cita{margin:0;padding-left:20px;border-left:2px solid #7fb2d9;max-width:44ch;display:flex;flex-direction:column;gap:8px}.cita p{font:italic 400 clamp(18px,1.6vw,24px)/1.3 Newsreader,Georgia,serif;color:#e4edf5}.cita cite{font-style:normal;font-size:14px;color:#9fc3e4}
+.cover h1 span{display:block;font-style:italic;font-size:.42em;line-height:1.15;margin-top:.35em;color:#9fc3e4}
+.cover .lede{color:#d5e0ea;max-width:52ch}
+.cover .kpis{margin-top:12px;padding-top:22px;border-top:1px solid rgba(255,255,255,.25)}
+.cover .k{border-color:rgba(255,255,255,.18)}.cover .k small{color:#c9d8e6}.cover .gap{color:#c9d8e6}
+.down{position:absolute;z-index:2;right:max(6vw,16px);bottom:28px;width:48px;height:48px;border:1px solid rgba(255,255,255,.4);border-radius:50%;display:grid;place-items:center;color:#fff;text-decoration:none;font-size:20px}
+@keyframes kb{from{transform:scale(1.12)}to{transform:scale(1)}}
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.cover .bg,.cover .in>*{animation:none}}
+@media(max-width:700px){.cover .shade{background:linear-gradient(0deg,rgba(0,26,54,.96) 0%,rgba(0,46,95,.8) 60%,rgba(0,46,95,.45))}.down{display:none}}
+.cover2{background:linear-gradient(160deg,#001a36 0%,#002e5f 55%,#003f7a 100%);color:#fff;padding:clamp(32px,5vw,72px) max(6vw,16px) clamp(28px,4vw,48px);min-height:calc(100svh - 50px);display:flex;flex-direction:column;justify-content:center;gap:clamp(28px,4vw,48px)}
+.c2top{display:grid;gap:clamp(24px,4vw,56px);grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));align-items:center;max-width:1400px;margin:0 auto;width:100%}
+.c2txt{display:flex;flex-direction:column;gap:20px}
+.cover2 .kick,.cover2 .kick b{color:#c9d8e6}
+.cover2 h1{font-size:clamp(48px,6.4vw,96px);line-height:.98}
+.cover2 .lede{color:#d5e0ea;max-width:48ch}
+.c2vid video{width:100%;display:block;border-radius:8px;aspect-ratio:16/9;background:#001a36;box-shadow:0 40px 80px -30px rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.15)}
+.c2kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0;max-width:1400px;margin:0 auto;width:100%;border-top:1px solid rgba(255,255,255,.25)}
+.c2kpis .k{border:0;border-bottom:1px solid rgba(255,255,255,.14);padding:18px 18px 14px 0}
+.c2kpis .n{font-size:clamp(48px,5.4vw,84px);color:#fff}
+.c2kpis .k small{color:#c9d8e6;font-size:14px}
+.pre{font-weight:300;opacity:.6;font-size:.55em;vertical-align:.45em;margin-right:4px}
+.c2note{max-width:1400px;margin:0 auto;width:100%;font-size:13px;color:#9fc3e4}
+.esphead{display:grid;gap:clamp(20px,4vw,56px);grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));align-items:end;margin-bottom:28px}
+.esp{display:flex;flex-direction:column;gap:28px}
+.fams{display:grid;gap:2px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.fams article{background:var(--bg);padding:22px 20px;display:flex;flex-direction:column;gap:10px}
+.fams .top{display:flex;align-items:center;justify-content:space-between}
+.fams svg{width:40px;height:40px;stroke:var(--brand2);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.fams b{font-weight:300;font-size:44px;line-height:1;font-variant-numeric:tabular-nums}
+.fams h4{margin:0;font:600 16px/1.3 Manrope,sans-serif}
+.fams p{font-size:13px;color:var(--mute);margin:0}
+.fams i{display:block;height:4px;border-radius:2px;background:var(--soft)}.fams i span{display:block;height:100%;border-radius:2px;background:var(--brand2)}
+.phonerow{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 2px 18px}
+.phonerow figure{flex:0 0 min(62vw,230px);scroll-snap-align:start;margin:0;display:flex;flex-direction:column;gap:10px}
+.phonerow .phone{width:100%;aspect-ratio:390/844;border-width:8px;border-radius:30px}
+.phonerow img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.phonerow figcaption{font-size:14px;color:var(--mute)}.phonerow figcaption b{display:block;color:var(--ink);font-weight:600}
+/* before/after */
+.ba{position:relative;aspect-ratio:16/9;max-height:70svh;width:100%;border-radius:4px;overflow:hidden;--x:50%}
+.ba .ph{position:absolute;inset:0;min-height:0}
+.ba .after{clip-path:inset(0 0 0 var(--x));background:linear-gradient(160deg,#2a6a55,#103a2e)}
+.ba .line{position:absolute;top:0;bottom:0;left:var(--x);width:2px;background:#fff;transform:translateX(-1px);pointer-events:none;z-index:2}
+.ba .line::after{content:"⇆";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:#fff;color:#0b3350;display:grid;place-items:center;font-size:20px}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:3;margin:0}
+.ba .tag{position:absolute;top:14px;z-index:2;background:rgba(0,0,0,.55);color:#fff;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px}
+/* before vs now */
+.vs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:2px;background:var(--line);border-radius:4px;overflow:hidden}
+.vs>div{background:var(--bg);padding:clamp(20px,3vw,36px);display:flex;flex-direction:column;gap:16px}
+.vs ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
+.phone{width:min(100%,250px);aspect-ratio:9/18;border-radius:32px;border:10px solid #0c1a26;margin-inline:auto;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.5)}
+.phone .ph{height:100%;min-height:0;border-radius:0}
+.list{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.list>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);align-items:center}
+.goals{display:grid;gap:2px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));background:#2c5677}
+.goals>div{background:var(--brand);padding:28px 24px;display:flex;flex-direction:column;gap:14px}
+.goals b{font-family:Newsreader,serif;font-weight:400;font-size:44px;line-height:1;color:#7fb2d9}
+#cierre{position:relative;color:#fff;border:0;padding:0;min-height:100svh}
+#cierre .ph{position:absolute;inset:0;border-radius:0;align-items:flex-start;justify-content:flex-end;background:linear-gradient(180deg,#2e4556,#08131d)}
+#cierre .wrap{position:relative;z-index:2;padding:max(6vw,16px);justify-content:flex-end;min-height:100svh}
+#cierre h2{font-size:clamp(40px,6vw,80px);max-width:14ch}
+footer{padding:24px max(6vw,16px);font-size:13px;color:var(--mute);background:var(--bg);border-top:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(min-width:1000px){.c2top{grid-template-columns:1fr 1.25fr}.c2kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+.cvA{position:relative;min-height:calc(100svh - 50px);overflow:hidden;color:#fff;display:flex;flex-direction:column;background:#002E5F}
+.cvA .bg{position:absolute;inset:0;background:url(foto-rescate-grupo.webp) center 40%/cover;animation:kb 14s ease-out both}
+.cvA .sh{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,31,66,.95) 0%,rgba(0,46,95,.82) 38%,rgba(0,46,95,.25) 75%,rgba(0,46,95,.1)),linear-gradient(0deg,rgba(0,24,52,.95) 0%,rgba(0,24,52,0) 40%)}
+.cvA .in{position:relative;flex:1;display:flex;flex-direction:column;padding:clamp(24px,4vw,56px) max(5vw,18px) 28px;gap:24px}
+.cvA .top{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.cvA .lg{width:clamp(120px,12vw,170px);height:auto}
+.cvA .tg{font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:#cfdbe8;text-align:right}
+.cvA .mid{flex:1;display:flex;flex-direction:column;justify-content:center;gap:clamp(14px,2.2vh,22px);max-width:780px}
+.cvA .bar{width:64px;height:3px;background:#C9A55C}
+.cvA h1{font-family:Manrope,system-ui,sans-serif;font-weight:800;font-size:clamp(44px,min(7.4vw,9vh),118px);line-height:.92;letter-spacing:-.035em;text-transform:uppercase;color:#fff}
+.cvA h1 em{font-style:normal;color:#C9A55C}
+.cvA .sub{font-size:clamp(16px,1.5vw,20px);color:#dbe5ef;max-width:46ch;line-height:1.5}
+.cvA .qt{font-family:Newsreader,Georgia,serif;font-style:italic;line-height:1.35;font-size:clamp(17px,1.6vw,22px);color:#fff;max-width:40ch;border-left:2px solid #C9A55C;padding-left:18px}
+.cvA .qt cite{display:block;font-family:Manrope;font-style:normal;font-size:11px;letter-spacing:.2em;text-transform:uppercase;margin-top:10px;color:#C9A55C}
+.cvA .kA{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid rgba(255,255,255,.3)}
+.cvA .kA .k{border:0;padding:18px 14px 0 0;background:none}
+.cvA .kA .n{font-size:clamp(30px,3.6vw,54px);color:#fff;font-weight:700;letter-spacing:-.03em;line-height:1}
+.cvA .kA .k small{color:#c4d3e3;font-size:12.5px}
+.cvA .nt{font-size:12px;color:#9fc3e4;margin:0}
+@media(max-width:760px){.cvA .kA{grid-template-columns:repeat(2,1fr);row-gap:14px}.cvA .sh{background:linear-gradient(0deg,rgba(0,24,52,.97) 0%,rgba(0,46,95,.85) 55%,rgba(0,46,95,.4))}.cvA .tg{display:none}}
+@media (prefers-reduced-motion:reduce){.cvA .bg{animation:none}}
+
+.cover2 .qt{font-family:Newsreader,Georgia,serif;font-style:italic;line-height:1.35;font-size:clamp(17px,1.5vw,21px);color:#fff;max-width:44ch;border-left:2px solid #C9A55C;padding-left:18px;margin-top:4px}
+.cover2 .qt cite{display:block;font-family:Manrope;font-style:normal;font-size:11px;letter-spacing:.2em;text-transform:uppercase;margin-top:10px;color:#C9A55C}
+.cover2 .c2vid{display:flex;flex-direction:column;gap:14px}
+.cover2 .frm{position:relative;padding:12px;border:1px solid rgba(201,165,92,.55);border-radius:14px;background:linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,255,255,.02));box-shadow:0 50px 100px -40px rgba(0,0,0,.75),0 0 0 6px rgba(255,255,255,.03)}
+.cover2 .frm::before,.cover2 .frm::after{content:"";position:absolute;width:46px;height:46px;border-color:#C9A55C;border-style:solid}
+.cover2 .frm::before{left:-9px;top:-9px;border-width:3px 0 0 3px;border-top-left-radius:16px}
+.cover2 .frm::after{right:-9px;bottom:-9px;border-width:0 3px 3px 0;border-bottom-right-radius:16px}
+.cover2 .frm video{border-radius:6px;border:1px solid rgba(255,255,255,.18);box-shadow:none}
+.cover2 .c2vid .cap{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#C9A55C;font-weight:600;text-align:right}
+
+.jv{display:grid;gap:clamp(20px,4vw,48px);grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));align-items:center;margin:40px 0 28px}
+.jvt{display:flex;flex-direction:column;gap:16px}
+.qt2{font-family:Newsreader,Georgia,serif;font-style:italic;font-size:clamp(19px,1.7vw,24px);line-height:1.35;border-left:2px solid #C9A55C;padding-left:18px;color:var(--ink,inherit)}
+.qt2 cite{display:block;font-family:Manrope;font-style:normal;font-size:11px;letter-spacing:.2em;text-transform:uppercase;margin-top:10px;color:#a8853e}
+
+.simg{display:grid;gap:14px;grid-template-columns:repeat(3,1fr);margin-top:20px}
+@media(min-width:1100px){.simg{grid-template-columns:repeat(6,1fr)}}
+@media(max-width:600px){.simg{grid-template-columns:repeat(2,1fr)}}
+.simg figure{margin:0;display:flex;flex-direction:column;gap:8px}
+.simg img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:6px;display:block}
+.simg figcaption{font-size:13px;color:var(--muted,#5a6b7d);line-height:1.35}
+.simg figcaption b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#002E5F;color:#fff;font-size:11px;margin-right:6px}
+
+.mjhero{margin:28px 0 8px}.mjhero img{width:100%;aspect-ratio:21/9;object-fit:cover;object-position:center 35%;border-radius:8px;display:block}
+.mjhero figcaption{font-size:13px;color:var(--muted,#5a6b7d);margin-top:8px}
+.mjg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:clamp(18px,3vw,40px);padding:36px 0;border-top:1px solid var(--line,#dde4ec)}
+.mjt{display:flex;flex-direction:column;gap:10px}
+.mjt span{font-family:Newsreader,serif;font-size:44px;line-height:1;color:#C9A55C}
+.mjf{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+.mjf figure{margin:0;display:flex;flex-direction:column;gap:6px}
+.mjf img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:6px;display:block}
+.mjf figcaption{font-size:13px;color:var(--muted,#5a6b7d)}
+@media(max-width:800px){.mjg{grid-template-columns:1fr}.mjhero img{aspect-ratio:4/3}}
+
+.izflow{display:grid;gap:2px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin:28px 0;background:var(--line,#dde4ec);border:1px solid var(--line,#dde4ec);border-radius:8px;overflow:hidden}
+.izflow>div{background:var(--bg,#fff);padding:20px;display:flex;flex-direction:column;gap:6px}
+.izflow span{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#a8853e;font-weight:600}
+.izflow b{font-size:18px}
+.izflow p{font-size:14px;margin:0;color:var(--muted,#5a6b7d)}
+.izflow .alert{background:#002E5F;color:#fff}.izflow .alert p{color:#c9d8e6}.izflow .alert span{color:#C9A55C}
+.izdocs{display:grid;gap:18px;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);align-items:start}
+.izstack{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+.doc{margin:0;display:flex;flex-direction:column;gap:8px}
+.doc img{width:100%;display:block;border-radius:4px;background:#fff;box-shadow:0 18px 40px -22px rgba(0,46,95,.45);border:1px solid #dde4ec}
+.doc figcaption{font-size:13px;color:var(--muted,#5a6b7d)}
+@media(max-width:800px){.izdocs{grid-template-columns:1fr}.izstack{grid-template-columns:1fr}}
+
+.incsteps{list-style:none;padding:0;margin:20px 0 24px;display:grid;grid-template-columns:repeat(5,1fr);gap:0;counter-reset:st;border-top:2px solid #002E5F}
+.incsteps li{counter-increment:st;padding:16px 14px 0 0;display:flex;flex-direction:column;gap:6px;position:relative}
+.incsteps li::before{content:counter(st);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#002E5F;color:#fff;font-weight:700;font-size:13px;margin-top:-32px;border:3px solid var(--bg,#fff)}
+.incsteps b{font-size:16px}.incsteps span{font-size:14px;color:var(--muted,#5a6b7d);line-height:1.4}
+.incgal{display:grid;gap:12px;grid-template-columns:repeat(3,1fr)}
+.incgal .w{grid-column:span 3}.incgal .w img{aspect-ratio:21/9}
+.incgal img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.incplan{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;margin-top:48px}
+.incplan>div{display:flex;flex-direction:column;gap:14px}
+.roles{display:grid;gap:2px;background:var(--line,#dde4ec);border:1px solid var(--line,#dde4ec);border-radius:8px;overflow:hidden}
+.roles div{background:var(--bg,#fff);padding:12px 16px;display:grid;grid-template-columns:200px 1fr;gap:12px;align-items:baseline}
+.roles b{font-size:15px}.roles span{font-size:14px;color:var(--muted,#5a6b7d)}
+@media(max-width:800px){.incsteps{grid-template-columns:1fr 1fr}.incgal{grid-template-columns:1fr 1fr}.incgal .w{grid-column:span 2}.incplan{grid-template-columns:1fr}.roles div{grid-template-columns:1fr;gap:2px}}
+@media(min-width:900px){.c2kpis{grid-template-columns:repeat(4,1fr)}}
+
+.mosaic{display:grid;gap:6px;grid-template-columns:repeat(6,1fr);grid-auto-rows:96px;grid-auto-flow:dense;max-width:980px;margin-inline:auto;width:100%}
+.mosaic .mc{grid-column:3/span 2;grid-row:2/span 2;background:#002E5F;color:#fff;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;box-shadow:inset 0 0 0 2px #C9A55C;padding:10px}
+.mosaic .mc .n{font-size:clamp(64px,7vw,104px);line-height:.85;font-weight:300;letter-spacing:-.04em;color:#fff}
+.mosaic .mc small{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#C9A55C;font-weight:600}
+.mosaic .mc em{font-size:12px;color:#c9d8e6}
+.mt{border-radius:6px;padding:10px;font-size:12px;line-height:1.25;display:flex;flex-direction:column;justify-content:space-between;gap:6px;transition:transform .2s}
+.mt svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.mt:hover{transform:scale(1.05);z-index:1}
+.mt.t0{background:#002E5F;color:#fff}.mt.t1{background:#005395;color:#fff}.mt.t2{background:#3376AA;color:#fff}.mt.t3{background:#E8EEF5;color:#002E5F}.mt.t4{background:#cfdcea;color:#002E5F}
+@media(max-width:700px){.mosaic{grid-template-columns:repeat(3,1fr);grid-auto-rows:88px}.mosaic .mc{grid-column:1/-1;grid-row:2/span 2}.mt{font-size:11px;padding:8px}}
+
+.acmp{display:grid;gap:18px;margin:28px 0 10px}@media(min-width:800px){.acmp{grid-template-columns:1fr 1fr}}
+.acx{border:1px solid var(--line);border-top:3px solid #002E5F;border-radius:14px;padding:22px 24px;background:var(--card,transparent)}
+.acx.neg{border-top-color:var(--neg)}
+.acx h3{margin:0 0 12px;font-size:15px;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+.acy{display:flex;align-items:flex-end;gap:18px}.acy span{display:block;font-size:13px;color:var(--mute)}.acy b{font-family:Newsreader,serif;font-weight:500;font-size:clamp(44px,6vw,72px);line-height:1;color:var(--mute)}
+.acy .now b{color:#002E5F}.acx.neg .acy .now b{color:var(--neg)}.acy>i{font-style:normal;font-size:28px;color:#C9A55C;padding-bottom:12px}
+.acb{display:grid;gap:6px;margin:16px 0 8px}.acb>div{display:flex;align-items:center;gap:8px}.acb i{display:block;height:10px;border-radius:5px;background:#c8d1db}.acb i.n{background:#002E5F}.acx.neg .acb i.n{background:var(--neg)}.acb span{font-size:12px;color:var(--mute)}
+.acd{margin:4px 0 0;font-weight:700;color:var(--pos);font-size:17px}
+.acobra{margin-top:30px}.achd{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.actab{display:flex;border:1px solid var(--line);border-radius:99px;padding:3px}.actab button{font:inherit;font-size:13px;border:0;background:none;padding:6px 16px;border-radius:99px;cursor:pointer;color:var(--mute)}.actab button.on{background:#002E5F;color:#fff}
+.acr{display:grid;grid-template-columns:minmax(120px,230px) 1fr 28px;gap:10px;align-items:center;padding:5px 0;font-size:13.5px}
+.acr .st{display:flex;height:16px;border-radius:4px;overflow:hidden}.acr .st i{display:block;height:100%}.acr b{text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:600px){.acr{grid-template-columns:110px 1fr 24px;font-size:12px}}
+
+#cierre{min-height:auto;background:#00152b;padding:0}
+.omos{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;padding:4px;background:#00152b}
+.ot{margin:0;position:relative;aspect-ratio:1;overflow:hidden;background:#002E5F;opacity:0;transform:scale(.92);transition:opacity .8s ease,transform .8s ease;transition-delay:calc(var(--d)*45ms)}
+.omos.in .ot{opacity:1;transform:none}
+.ot img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.85) brightness(.82);transition:transform 1.2s ease,filter .4s}
+.ot:hover img{transform:scale(1.08);filter:none}
+.ot figcaption{position:absolute;left:0;right:0;bottom:0;padding:18px 8px 6px;font-size:11px;letter-spacing:.03em;color:#fff;background:linear-gradient(transparent,rgba(0,20,45,.85))}
+.oc{grid-column:3/span 4;grid-row:2/span 2;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:clamp(18px,3vw,44px);background:radial-gradient(circle at 50% 40%,#004a8a 0%,#002E5F 55%,#001b38 100%);border:1px solid #C9A55C;position:relative;z-index:2;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.okick{margin:0 0 14px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#C9A55C}
+.ofr{margin:0;font-family:Newsreader,serif;font-style:italic;font-size:clamp(16px,1.6vw,23px);line-height:1.3;color:#e9eef4;max-width:30ch}
+.ogr{margin:10px 0 4px;font-family:Newsreader,serif;font-weight:500;font-size:clamp(52px,7vw,104px);line-height:1;color:#fff;max-width:none;background:linear-gradient(180deg,#fff 30%,#C9A55C);-webkit-background-clip:text;background-clip:text;color:transparent}
+.osub{margin:0;font-size:14px;color:#b9c7d6;max-width:40ch}
+@media(max-width:760px){.omos{grid-template-columns:repeat(4,1fr)}.oc{grid-column:1/-1;grid-row:3/span 2}.ot figcaption{font-size:9px}}
+.ot.wide{grid-column:span 2;aspect-ratio:auto}.ot.wide img{position:absolute;inset:0}
+.irata{display:flex;gap:18px;align-items:center;margin:4px 0 26px;padding:16px 20px;border:1px solid #C9A55C;border-left:5px solid #C9A55C;border-radius:12px;max-width:760px}.irata>b{font-family:Newsreader,serif;font-size:34px;letter-spacing:.06em;color:#002E5F;flex:none}.irata p{margin:0;font-size:14.5px;line-height:1.5}@media(max-width:600px){.irata{flex-direction:column;align-items:flex-start}}
+
+.lgm{display:grid;gap:14px;margin-top:28px}@media(min-width:900px){.lgm{grid-template-columns:1fr 1fr}}
+.lgc{position:relative;border-radius:16px;padding:26px 26px 24px;overflow:hidden}
+.lgc h3{margin:0 0 16px;font-family:Newsreader,serif;font-weight:500;font-size:clamp(22px,2.2vw,28px)}
+.lgn{position:absolute;top:14px;right:20px;font-family:Newsreader,serif;font-size:56px;line-height:1;opacity:.18}
+.lg1{background:#002E5F;color:#fff}.lg1 ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}.lg1 li{padding-left:22px;position:relative;line-height:1.4}.lg1 li:before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;border-radius:2px;background:#C9A55C}.lg1 b{color:#C9A55C}
+.lg2{background:#fff;border:1px solid var(--line);color:#0d1b2a}
+.lgba{display:grid;grid-template-columns:1fr auto 1.3fr;gap:10px;align-items:center;padding:10px 0;border-top:1px solid #e3e8ee;font-size:14.5px}.lgba:first-of-type{border-top:0}.lgba s{color:#8a97a5;text-decoration-color:#d4561a}.lgba i{font-style:normal;color:#C9A55C;font-weight:700}.lgba b{color:#002E5F}
+.lg3{background:linear-gradient(135deg,#005395,#002E5F);color:#fff}
+.lgk{display:flex;gap:16px;align-items:center;padding:8px 0}.lgk>b{font-family:Newsreader,serif;font-weight:500;font-size:clamp(38px,4vw,52px);line-height:1;color:#C9A55C;min-width:2.6em}.lgk span{line-height:1.35}.lgk small{opacity:.75}
+.lgnote{margin:10px 0 0;font-size:12px;opacity:.7}
+.lg4{background:#f6f1e6;border:1px solid #C9A55C;color:#0d1b2a}
+.lgw{display:grid;gap:8px;justify-items:center;text-align:center}.lgw>div{border-radius:12px;padding:14px 16px;display:grid;gap:2px}.lgw b{font-family:Newsreader,serif;font-size:21px;font-weight:500}.lgw span{font-size:13.5px;opacity:.85}
+.lgw .w1{width:60%;background:#002E5F;color:#fff}.lgw .w2{width:80%;background:#3376AA;color:#fff}.lgw .w3{width:100%;background:#C9A55C;color:#1b1406}
+@media(max-width:600px){.lgba{grid-template-columns:1fr;gap:2px}.lgba i{display:none}.lgw .w1,.lgw .w2{width:100%}}
+.irb{display:inline-block;font-size:.62em;letter-spacing:.08em;padding:.08em .4em;border:2px solid #C9A55C;border-radius:8px;color:#002E5F;background:linear-gradient(180deg,#fff,#f6efe0);vertical-align:.18em}
+
+.g2s{display:grid;gap:14px;margin-top:30px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.g2{position:relative;padding:26px 24px 22px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(201,165,92,.35);display:flex;flex-direction:column;gap:10px;transition:transform .3s,border-color .3s}
+.g2:hover{transform:translateY(-4px);border-color:#C9A55C}
+.g2n{font-family:Newsreader,serif;font-size:46px;line-height:1;color:#C9A55C}
+.g2 h3{margin:0;font-family:Newsreader,serif;font-weight:500;font-size:24px;color:#fff}
+.g2 p{margin:0;color:#d5e0e8;line-height:1.45}
+.g2 em{margin-top:auto;padding-top:12px;border-top:1px solid rgba(255,255,255,.12);font-family:Newsreader,serif;font-size:17px;color:#e9d9b5}
+.g2q{background:#C9A55C;border-color:#C9A55C;justify-content:center}.g2q p{font-family:Newsreader,serif;font-style:italic;font-size:24px;line-height:1.3;color:#00152b}.g2q cite{font-style:normal;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#002E5F}
+.g2end{margin:36px 0 0;font-family:Newsreader,serif;font-style:italic;font-size:clamp(22px,2.6vw,32px);color:#fff;max-width:36ch}.g2end cite{display:block;margin-top:10px;font-family:Manrope,sans-serif;font-style:normal;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#C9A55C}
+.lgl{display:inline-block;margin-top:18px;font-size:13.5px;font-weight:700;letter-spacing:.02em;text-decoration:none;color:#C9A55C;border-bottom:1px solid currentColor;padding-bottom:2px}.lg2 .lgl,.lg4 .lgl{color:#002E5F}.lgl:hover{opacity:.75}
+
+/* balance corporativo */
+.lgm{gap:0;border:1px solid #d9e0e8;border-radius:4px;overflow:hidden;background:#d9e0e8}
+@media(min-width:900px){.lgm{grid-template-columns:1fr 1fr;gap:1px}}
+.lgm{gap:1px}
+.lgc,.lg1,.lg2,.lg3,.lg4{background:#fff;color:#0d1b2a;border:0;border-radius:0;padding:30px 32px 28px;border-top:4px solid #002E5F}
+.lg3{border-top-color:#C9A55C}
+.lgh{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.lgn{position:static;opacity:1;width:34px;height:34px;display:grid;place-items:center;background:#002E5F;color:#fff;font-family:Manrope,sans-serif;font-size:13px;font-weight:700;letter-spacing:.04em;border-radius:2px}
+.lgt{font-size:11.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#C9A55C}
+.lgc h3{color:#002E5F;font-size:clamp(22px,2vw,26px);padding-bottom:14px;border-bottom:1px solid #e3e8ee;margin-bottom:16px}
+.lg1 li{color:#26384a}.lg1 b{color:#002E5F}.lg1 li:before{background:#C9A55C;width:6px;height:6px;border-radius:0;top:.6em}
+.lgba s{color:#8a97a5;text-decoration-color:#b9c3ce}.lgba b{color:#002E5F;font-weight:600}
+.lgk{border-bottom:1px solid #eef1f5;padding:12px 0}.lgk:last-of-type{border-bottom:0}
+.lgk>b{color:#002E5F;font-size:clamp(34px,3.4vw,46px)}.lgk span{color:#26384a}.lgk small{color:#6b7b8c;opacity:1}
+.lgnote{color:#6b7b8c;opacity:1}
+.lgw .w1{background:#002E5F}.lgw .w2{background:#005395}.lgw .w3{background:#3376AA;color:#fff}
+.lgw>div{border-radius:2px}
+.lgl,.lg2 .lgl,.lg4 .lgl{color:#002E5F;border-bottom-color:#C9A55C;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase}
+
+.tcflow{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:28px 0;border:1px solid #d9e0e8;border-top:4px solid #002E5F;background:#fff}
+.tcflow>div{padding:22px 22px;border-left:1px solid #e3e8ee;position:relative}.tcflow>div:first-child{border-left:0}
+.tcflow b{display:inline-grid;place-items:center;width:30px;height:30px;background:#002E5F;color:#fff;font-size:13px;border-radius:2px}
+.tcflow h3{margin:10px 0 6px;font-family:Newsreader,serif;font-weight:500;color:#002E5F;font-size:21px}.tcflow p{margin:0;font-size:14px;line-height:1.45;color:#3b4b5c}
+.tck{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#d9e0e8;border:1px solid #d9e0e8}
+.tck>div{background:#fff;padding:20px 22px}.tck span{display:block;font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#C9A55C;min-height:2.6em}
+.tck p{margin:8px 0 4px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.tck em{font-style:normal;font-size:20px;color:#8a97a5}.tck i{font-style:normal;color:#C9A55C}.tck b{font-family:Newsreader,serif;font-weight:500;font-size:clamp(34px,3.4vw,46px);line-height:1;color:#002E5F}
+.tck small{font-size:12.5px;color:#6b7b8c}
+.tcc{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;height:220px;align-items:end;margin-top:14px}
+.tcm{display:flex;flex-direction:column;height:100%;gap:6px}.tcb{flex:1;display:flex;align-items:flex-end;gap:2px}.tcb i{flex:1;display:block;border-radius:2px 2px 0 0}.tcb .y5{background:#b9c7d6}.tcb .y6{background:#002E5F}.tcm span{text-align:center;font-size:12px;color:#6b7b8c}
+.tcn{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.tcn span{font-size:13.5px;padding:7px 12px;border:1px solid #C9A55C;border-radius:2px;background:#fbf8f1;color:#002E5F}
+@media(max-width:800px){.tcflow,.tck{grid-template-columns:1fr 1fr}.tcflow>div:nth-child(3){border-left:0}}
+
+/* balance: encabezados destacados */
+.lgc,.lg1,.lg2,.lg3,.lg4{border-top:0;padding-top:0}
+.lgh{margin:0 -32px;padding:22px 32px 8px;background:#002E5F}
+.lgc h3{margin:0 -32px 22px;padding:2px 32px 22px;background:#002E5F;color:#fff;font-size:clamp(26px,2.6vw,34px);border-bottom:4px solid #C9A55C}
+.lg3 .lgh,.lg3 h3{background:#005395}
+.lgn{width:44px;height:44px;font-size:17px;background:#C9A55C;color:#002E5F}
+.lgt{color:#C9A55C;font-size:12.5px}
+.lg1 li{font-size:16px}.lgba{font-size:15.5px}.lgk span{font-size:16px}
+.lgw b{font-size:23px}
+
+/* balance: un solo color, estética directorio */
+.lg3 .lgh,.lg3 h3,.lgh,.lgc h3{background:#002E5F}
+.lgm{border-color:#002E5F;border-radius:0}
+.lgc{padding-bottom:30px}
+.lg1 ul{gap:0}.lg1 li{padding:11px 0 11px 22px;border-bottom:1px solid #eef1f5}.lg1 li:last-child{border-bottom:0}.lg1 li:before{top:1.15em}
+.lgba{padding:12px 0}.lgba:first-of-type{border-top:0}
+.lgk{padding:14px 0}.lgk>b{min-width:2.7em}
+.lgq>b{font-size:20px!important;color:#C9A55C!important;text-align:left}
+.lgw{gap:10px;justify-items:stretch;text-align:left}
+.lgw>div,.lgw .w1,.lgw .w2,.lgw .w3{width:auto;background:#fff;color:#0d1b2a;border:1px solid #e3e8ee;border-left:5px solid #002E5F;padding:16px 20px}
+.lgw b{color:#002E5F}.lgw span{color:#3b4b5c;opacity:1}
+.lgw .w1{border-left-color:#C9A55C}
+.lgl,.lg2 .lgl,.lg4 .lgl{margin-top:20px}
+
+/* enfermeria elcano */
+.enf{display:grid;grid-template-columns:1.25fr 1fr;margin-top:28px;border:1px solid #002E5F;background:#fff}
+.enft{padding:0 36px 32px}
+.enft .lgh{margin:0 -36px;padding:22px 36px 8px;background:#002E5F;display:flex;align-items:center;gap:14px}
+.enft h3{margin:0 -36px 24px;padding:2px 36px 22px;background:#002E5F;color:#fff;font-family:Newsreader,serif;font-weight:400;font-size:clamp(26px,2.6vw,34px);border-bottom:4px solid #C9A55C}
+.enft p{font-size:16.5px;line-height:1.6;color:#1d2b3a;margin:0 0 14px}
+.enft ul{list-style:none;padding:0;margin:0 0 18px}
+.enft li{position:relative;padding:12px 0 12px 22px;border-bottom:1px solid #eef1f5;font-size:16px;line-height:1.5}
+.enft li:last-child{border-bottom:0}
+.enft li:before{content:"";position:absolute;left:0;top:1.3em;width:8px;height:8px;background:#C9A55C}
+.enft li b{color:#002E5F}
+.enft .enfq{font-family:Newsreader,serif;font-style:italic;font-size:20px;color:#002E5F;border-left:3px solid #C9A55C;padding-left:16px;margin:8px 0 0}
+.enfi{margin:0;position:relative;min-height:420px;background:#002E5F}
+.enfi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%}
+.enfi figcaption{position:absolute;left:0;right:0;bottom:0;padding:14px 18px;background:linear-gradient(transparent,rgba(0,30,62,.85));color:#fff;font-size:13px}
+@media(max-width:820px){.enf{grid-template-columns:1fr}.enfi{min-height:380px}}
+
+/* planos de evacuacion */
+.pev{display:grid;grid-template-columns:1.1fr 1.3fr .8fr;gap:18px;margin-top:44px;align-items:stretch}
+.pevt{background:#fff;border-top:4px solid #002E5F;padding:26px 28px}
+.pevt h3{margin:8px 0 14px}
+.pev figure{margin:0;position:relative;min-height:360px;overflow:hidden;background:#002E5F}
+.pev figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pev1 img{object-fit:contain!important;padding:10px 10px 40px}
+.pev figcaption{position:absolute;left:0;right:0;bottom:0;padding:12px 14px;background:linear-gradient(transparent,rgba(0,30,62,.85));color:#fff;font-size:12.5px}
+@media(max-width:900px){.pev{grid-template-columns:1fr}.pev figure{min-height:300px}}
+
+/* enfermeria en rescate */
+.enf2{display:grid;grid-template-columns:200px 1fr;gap:24px;align-items:center;margin:30px 0 34px;padding:18px;border:1px solid #C9A55C;border-left:5px solid #C9A55C;border-radius:12px;max-width:860px}
+.enf2 img{width:200px;height:240px;object-fit:cover;object-position:50% 35%;border-radius:8px}
+.enf2 h3{margin:6px 0 8px;color:#002E5F}
+.enf2 p{margin:0 0 8px;font-size:15px;line-height:1.55}
+.enf2 ul{margin:0;padding:0;list-style:none}
+.enf2 li{position:relative;padding:4px 0 4px 18px;font-size:14.5px;line-height:1.5}
+.enf2 li:before{content:"";position:absolute;left:0;top:.85em;width:7px;height:7px;background:#C9A55C}
+.enf2 li b{color:#002E5F}
+@media(max-width:640px){.enf2{grid-template-columns:1fr}.enf2 img{width:100%;height:260px}}
+
+/* salud en obra */
+.sal{display:grid;grid-template-columns:1fr 1.25fr;gap:28px;margin:30px 0 40px;align-items:stretch}
+.sali{margin:0}.sali img{width:100%;height:100%;min-height:460px;max-height:620px;object-fit:cover;object-position:50% 35%}
+.salc{display:grid;gap:12px;align-content:start}
+.salc>div{display:grid;grid-template-columns:52px 1fr;column-gap:16px;padding:18px 20px;background:#fff;border:1px solid #e3e8ee;border-radius:12px}
+.salc span{grid-row:span 2;font-family:Newsreader,serif;font-size:30px;color:#C9A55C;line-height:1}
+.salc b{color:#002E5F;font-size:17px}
+.salc p{margin:4px 0 0;font-size:15px;line-height:1.55;color:#3b4b5c}
+.salc .salt{display:block;border:1px solid #C9A55C;border-left:5px solid #C9A55C}
+.salc .salt b{font-family:Newsreader,serif;font-size:22px;font-weight:400}
+@media(max-width:860px){.sal{grid-template-columns:1fr}.sali img{min-height:340px}}
+
+/* apphys resultados */
+.appres{display:grid;gap:14px;align-content:center}
+.appres>div{display:grid;grid-template-columns:56px 1fr;column-gap:16px;padding:22px 24px;background:#fff;border:1px solid #e3e8ee;border-left:5px solid #002E5F;border-radius:12px}
+.appres span{grid-row:span 2;font-family:Newsreader,serif;font-size:32px;color:#C9A55C;line-height:1}
+.appres b{font-family:Newsreader,serif;font-weight:400;font-size:24px;color:#002E5F}
+.appres p{margin:6px 0 0;font-size:15px;line-height:1.55;color:#3b4b5c}
+
+/* apphys panel admin */
+.appg{display:grid;grid-template-columns:1fr 1.15fr;gap:32px;margin-top:48px;align-items:center}
+.appgt h3{margin:8px 0 18px}
+.appgk{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.appgk div{padding:16px 18px;background:#fff;border:1px solid #e3e8ee;border-top:3px solid #002E5F;border-radius:10px}
+.appgk b{display:block;font-family:Newsreader,serif;font-weight:400;font-size:44px;line-height:1;color:#002E5F}
+.appgk span{display:block;margin-top:6px;font-size:13.5px;line-height:1.4;color:#3b4b5c}
+.appgn{margin:16px 0 10px;padding:12px 16px;border-left:4px solid #C9A55C;background:#fbf8f1;font-size:15px;line-height:1.5}
+.appgn b{color:#002E5F}
+.appgi{margin:0}.appgi img{width:100%;border:1px solid #e3e8ee;border-radius:8px}
+@media(max-width:900px){.appg{grid-template-columns:1fr}}
+
+/* estudiantes destacados */
+.stc{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px;max-width:900px}
+.stc>div{display:flex;align-items:center;gap:18px;padding:22px 24px;background:#002E5F;border-radius:12px;border-bottom:4px solid #C9A55C}
+.stc span{font-family:Newsreader,serif;font-size:34px;color:#C9A55C;line-height:1}
+.stc b{font-family:Newsreader,serif;font-weight:400;font-size:22px;line-height:1.25;color:#fff}
+@media(max-width:700px){.stc{grid-template-columns:1fr}}
+
+/* estudiantes sobrio */
+.stc>div{background:#fff;border:1px solid #dfe4ea;border-bottom:1px solid #dfe4ea;border-left:3px solid #002E5F;border-radius:4px;padding:22px 26px}
+.stc span{font-family:Manrope,sans-serif;font-size:12px;letter-spacing:.14em;color:#6b7a8a}
+.stc b{color:#002E5F;font-size:23px}
+
+/* mejoras dos imagenes */
+.mjduo{display:grid;grid-template-columns:1.6fr 1fr;gap:16px}
+.mjduo .mjhero{margin:0}
+.mjduo .mjhero img{height:100%;min-height:380px;max-height:460px;width:100%;object-fit:cover}
+@media(max-width:860px){.mjduo{grid-template-columns:1fr}}
+
+/* balance sin dorado */
+#logros .lgn{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.55);border-radius:2px}
+#logros .lgt{color:#a9c1db}
+#logros .lgc h3{border-bottom:3px solid #3376AA}
+#logros .lg1 li:before,#logros li:before{background:#3376AA}
+#logros .lgba i,#logros .lgba>i{color:#3376AA}
+#logros .lgq>b{color:#3376AA!important}
+#logros .lgw .w1{border-left-color:#002E5F}
+#logros .lgw>div{border-left-color:#3376AA}
+#logros .lgl{border-bottom-color:#3376AA}
+#logros .qt2{border-left-color:#002E5F}
+#logros .qt2 cite{color:#3376AA}
+</style>
+<meta name="description" content="Informe anual de gestión 2026 del área de Higiene y Seguridad de TOSUD S.A.">
+<meta property="og:title" content="Informe anual HyS TOSUD 2026">
+<meta property="og:description" content="Informe anual de gestión 2026 · Higiene y Seguridad · TOSUD S.A.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tatianaperalta2013.github.io/informe-hys-2026/">
+<meta property="og:image" content="https://tatianaperalta2013.github.io/informe-hys-2026/og-tosud.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<link rel="icon" href="logo.png">
+</head>
+<body>
+<nav>
+  <div class="logo"><img src="logo.png" alt="TOSUD" height="22"><span>Higiene y Seguridad</span></div>
+  <div class="scroll" id="links"></div>
+</nav>
+
+<header id="portada" class="cover2">
+  <div class="c2top">
+    <div class="c2txt">
+      <img class="wlogo" src="logo-blanco.png" alt="TOSUD">
+      <div class="kick"><b>Informe anual de gestión 2026</b> Higiene y Seguridad</div>
+      <h1>HyS TOSUD 2026</h1>
+      <p class="lede">La seguridad no se impone: se acompaña, se enseña y se mejora todos los días. Desde Higiene y Seguridad, acompañados por TOSUD S.A., promovemos la mejora continua en cada obra.</p>
+      <p class="qt">“Somos lo que hacemos repetidamente. La excelencia, entonces, no es un acto, sino un hábito.”<cite>Will Durant, sobre la ética de Aristóteles</cite></p>
+    </div>
+    <div class="c2vid"><div class="frm"><video id="covervid" src="obra-paso-a-paso.mp4" poster="obra-poster.webp" muted loop playsinline autoplay preload="auto" aria-label="Animación de una obra que crece: excavación de 5 subsuelos, grúa torre, estructura y terminación"></video></div><span class="cap">La obra, paso a paso · de la excavación a la terminación</span></div>
+  </div>
+  <div class="c2kpis" id="kpis"></div>
+</header>
+
+
+
+<section class="band lg" id="logros"><div class="wrap">
+  <div class="kick"><b>Balance del año</b></div>
+  <h2>Lo que logramos juntos en 2026</h2>
+  <div class="lgm">
+    <div class="lgc lg1"><div class="lgh"><span class="lgn">01</span><span class="lgt">Logros</span></div><h3>Lo que logró el equipo</h3><ul>
+      <li><b>1.800</b> capacitaciones programadas en <b>30</b> obras, con un mismo plan</li>
+      <li><b>120</b> simulacros programados: 4 por obra</li>
+      <li>Brigadistas con certificación <b>IRATA</b> formando al personal en altura</li>
+      <li><b>AppHyS</b>: auditorías desde el celular</li>
+      <li>Checklists de grúa torre y elementos de izaje</li>
+      <li>El estándar TOSUD con <b>5S</b> y auditorías mensuales</li>
+      <li><b>Plano de evacuación</b> en todos los pisos de todas las obras</li></ul><a class="lgl" href="#capacitaciones">Ver cómo lo hicimos ↓</a></div>
+    <div class="lgc lg2"><div class="lgh"><span class="lgn">02</span><span class="lgt">Gestión</span></div><h3>Los problemas que resolvimos</h3>
+      <div class="lgba"><s>Cada obra con su propio criterio</s><i>→</i><b>Un mismo estándar en todas las obras</b></div>
+      <div class="lgba"><s>Auditorías en papel</s><i>→</i><b>Auditorías en el celular con AppHyS, que optimizó los tiempos de trabajo</b></div>
+      <div class="lgba"><s>Maniobras de izaje sin un control común</s><i>→</i><b>Checklist antes de cada uso y aviso inmediato si algo no está apto</b></div>
+      <div class="lgba"><s>Capacitación solo en obra</s><i>→</i><b>También en el depósito, el pañol, la cocina y la oficina central</b></div><a class="lgl" href="#mejoras">Ver las mejoras en obra ↓</a></div>
+    <div class="lgc lg3"><div class="lgh"><span class="lgn">03</span><span class="lgt">Resultados</span></div><h3>El impacto</h3>
+      <div class="lgk"><b>−30%</b><span>actas con infracciones<br><small>37 en 2025 → 26 en 2026</small></span></div>
+      <div class="lgk"><b>−21%</b><span>actas de inspección de HyS<br><small>113 en 2025 → 89 en 2026</small></span></div>
+      <div class="lgk"><b>+33%</b><span>documentos de HyS presentados por mes (TACOP)<br><small>2.208 en 2025 → 2.933 en 2026</small></span></div>
+      <div class="lgk"><b>97%</b><span>de cumplimiento documental, con más exigencia<br><small>de 27 a 34 registros por obra</small></span></div>
+      <p class="lgnote">Actas de 2026 registradas hasta el 18 de noviembre. No incluyen normativa laboral. TACOP 2026: enero a noviembre.</p><a class="lgl" href="#actas">Ver las actas, año contra año ↓</a></div>
+    <div class="lgc lg4"><div class="lgh"><span class="lgn">04</span><span class="lgt">Personas</span></div><h3>Quién lo hizo posible</h3>
+      <div class="lgw"><div class="w1"><b>TOSUD S.A.</b><span>que apoya e invierte en la seguridad de su gente</span></div>
+      <div class="w2"><b>Los equipos de obra</b><span>jefes de obra, coordinaciones, técnicos de HyS</span></div>
+      <div class="w3"><b>Hasta el último operario</b><span>que cada día elige trabajar seguro</span></div></div><a class="lgl" href="#equipo">Conocer al equipo ↓</a></div>
+    
+  </div>
+  <p class="qt2" style="max-width:52ch;margin-top:34px">“Este resultado no es de un área: es de todos los que todos los días eligen hacer las cosas bien.”<cite>Higiene y Seguridad · TOSUD</cite></p>
+</div></section>
+<section class="band" id="rescate"><div class="wrap">
+  <div class="kick"><b>Rescate en altura</b></div>
+  <h2 style="max-width:24ch">TOSUD S.A. sumó brigadistas certificados <span class="irb">IRATA</span> para formar a su personal en altura</h2>
+  <p class="lede">Capacitamos a gran parte del personal de obra expuesto a trabajo en altura para un rescate real, con práctica en andamio y en suspensión. Es una inversión de la empresa en la vida de su gente: formarnos con los mejores para que, si algo pasa, sepamos responder.</p>
+  <div class="irata"><b>IRATA</b><p><strong>Industrial Rope Access Trade Association.</strong> Es la asociación internacional que certifica a los profesionales de trabajo y rescate con acceso por cuerdas. Sus técnicos se forman y se evalúan con estándares internacionales.</p></div>
+  <figure class="shot"><img src="foto-rescate-grupo.webp" alt="Personal de obra con casco junto a los brigadistas y el equipo de rescate" loading="lazy" style="aspect-ratio:16/8;object-fit:cover"><figcaption>Personal de obra junto al equipo de brigadistas, con el equipo de rescate en primer plano.</figcaption></figure>
+  <div class="vrph" style="grid-template-columns:1fr 1fr"><figure class="shot"><img style="aspect-ratio:3/4;object-fit:cover" src="foto-rescate-andamio.webp" alt="Práctica de rescate en andamio" loading="lazy"><figcaption>Práctica de rescate en andamio.</figcaption></figure><figure class="shot"><img style="aspect-ratio:3/4;object-fit:cover" src="foto-rescate-suspension.webp" alt="Práctica de suspensión con arnés" loading="lazy"><figcaption>Práctica de suspensión con arnés.</figcaption></figure></div>
+    <p class="qt2" style="max-width:46ch">“Lo más valioso de cada obra no se construye: son las personas que la hacen. Cuidar su salud es lo que más nos importa.”<cite>Higiene y Seguridad · TOSUD</cite></p>
+</div></section>
+<section class="band" id="salud"><div class="wrap">
+  <div class="kick"><b>Salud en obra</b></div>
+  <h2 style="max-width:24ch">TOSUD S.A. llevó la medicina laboral a la obra: enfermería propia en la obra Elcano</h2>
+  <p class="lede">La empresa decidió dar un paso más: que la salud de su gente se cuide en el mismo lugar donde trabaja. En la obra Elcano implementamos un servicio de enfermería laboral dentro de la obra. Así, cada trabajador tiene atención cerca, todos los días, y seguimos mejorando la siniestralidad.</p>
+  <div class="sal">
+    <figure class="shot sali"><img src="enfermeria.webp" alt="Puerta de la enfermería de la obra Elcano, con cartelera de salud al lado" loading="lazy"><figcaption>Enfermería en la obra Elcano, con cartelera de prevención en salud.</figcaption></figure>
+    <div class="salc">
+      <div><span>01</span><b>Enfermero permanente</b><p>Un enfermero de forma permanente en la obra, para atender a nuestra gente en el momento.</p></div>
+      <div><span>02</span><b>Médico laboral</b><p>Un médico que cumple las horas profesionales de medicina del trabajo en la obra.</p></div>
+      <div><span>03</span><b>Atención inmediata y prevención</b><p>Primera atención, controles y seguimiento de la salud de cada trabajador. Prevenir también es cuidar.</p></div>
+      <div class="salt"><b>Una decisión de la empresa</b><p>TOSUD S.A. invierte en la salud de su gente, no solo en su seguridad. Tener enfermería en la obra es una muestra de ese compromiso.</p></div>
+    </div>
+  </div>
+  <p class="qt2" style="max-width:48ch">“Cuidar la salud de los trabajadores también se hace en el lugar donde trabajan.”<cite>Higiene y Seguridad · TOSUD</cite></p>
+</div></section>
+<section class="band" id="digital"><div class="wrap">
+  <div class="kick"><b>Transformación digital</b></div>
+  <h2 style="max-width:26ch">La Coordinación de HyS desarrolló AppHyS: la auditoría pasó del papel al celular reduciendo los tiempos</h2>
+  <p class="lede">Creamos nuestra propia aplicación para hacer informes fotográficos, auditorías de HyS, auditorías 5S y auditorías según el Decreto 351/79 desde el celular. Cada módulo calcula el puntaje solo, arma el PDF con el logo de TOSUD y lo envía por mail al terminar la visita. Así agilizamos el trabajo: el informe queda listo en la obra, sin pasar en limpio ni cargar nada después en la oficina.</p>
+  <div class="grid" id="appk"></div>
+  <div class="phonerow" id="phonerow" tabindex="0" aria-label="Pantallas de AppHyS"></div>
+  <div class="ctl"><button id="pprev" aria-label="Anterior">←</button><button id="pnext" aria-label="Siguiente">→</button></div>
+  <div class="two">
+    <div style="display:flex;flex-direction:column;gap:20px">
+      <h3>Lo que hace la aplicación</h3>
+      <ul class="feat" id="appfeat"></ul>
+    </div>
+    <div class="appres">
+      <div><span>01</span><b>Optimizamos los tiempos</b><p>El informe queda listo en la obra, al terminar la visita. Sin pasar en limpio ni cargar nada después en la oficina.</p></div>
+      <div><span>02</span><b>Digitalizamos todo</b><p>Auditorías, puntajes, fotos y PDF, todo desde el celular. Cada informe sale con el logo de TOSUD y llega por mail.</p></div>
+    </div>
+  </div>
+  <div class="appg">
+    <div class="appgt">
+      <div class="kick"><b>Panel de administración · junio a diciembre 2026</b></div>
+      <h3>Desde que la implementamos, todo queda registrado y medido</h3>
+      <div class="appgk">
+        <div><b>507</b><span>auditorías e informes terminados</span></div>
+        <div><b>815</b><span>hallazgos registrados</span></div>
+        <div><b>94</b><span>puntaje promedio en auditorías HyS (Dec. 911/96)</span></div>
+        <div><b>96</b><span>puntaje promedio en auditorías 5S</span></div>
+      </div>
+      <p class="appgn"><b>Noviembre 2026:</b> 77 auditorías, puntaje promedio de 96 en HyS y 97 en 5S, y <b>ningún desvío grave</b>.</p>
+      <p class="note">El panel arma solo el informe de gestión: auditorías por mes, falencias más frecuentes y los ítems que más se repiten. Así sabemos dónde poner el foco en cada obra.</p>
+    </div>
+    <figure class="shot appgi"><img src="app-informe-gestion.webp" alt="Informe de gestión HyS generado por AppHyS con el resumen y las auditorías por mes" loading="lazy"><figcaption>Informe de gestión que genera AppHyS desde el usuario administrador.</figcaption></figure>
+  </div>
+</div></section>
+<section class="band" id="capacitaciones"><div class="wrap">
+  <div class="kick"><b>Capacitaciones</b></div>
+  <h2>Un mismo plan de capacitación para todas las obras</h2>
+  <p class="lede">Armamos un cronograma anual único: cada operario se capacita en los riesgos de su tarea, esté en la obra que esté. Sobre esa base, cada obra suma capacitaciones específicas según sus tareas, equipos y etapa constructiva.</p>
+  <div class="chart">
+    <h3>Demolición y excavación, todos los meses; el resto de los riesgos, en rotación</h3>
+    <div class="scroll"><div class="mx" id="mx"></div></div>
+    <p class="note">Cronograma anual de capacitación de obra 2026. Demolición y excavación se dictan solo al personal que hace esas tareas en el mes; si la obra no tiene el riesgo, el tema se omite con justificación y no cuenta como incumplimiento.</p>
+  </div>
+  <div class="esp">
+    <div style="display:flex;flex-direction:column;gap:12px;max-width:820px">
+      <h3>Capacitaciones específicas: lo que cada obra necesita</h3>
+      <p class="note">Además del cronograma y de las capacitaciones obligatorias de la Res. SRT 61/23, cada obra capacita en los riesgos propios de sus tareas. Las obras con retroexcavadoras, autoelevadores, grúas, balancines, montapersonas o plataformas elevadas capacitan al personal expuesto al menos una vez por mes.</p>
+    </div>
+    <div class="mosaic" id="mosaic"><div class="mc"><span class="n"><span data-n="79">79</span></span><small>temas de capacitación específica</small><em>Algunos de los temas generales</em></div><div class="mt t3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10"/><path d="M8 10l4 4 4-4"/><path d="M4 20h16"/><circle cx="12" cy="3" r="1"/></svg><span>Trabajo en altura</span></div><div class="mt t0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v18M19 3v18M5 8h14M5 14h14M5 8l14 6"/></svg><span>Andamios</span></div><div class="mt t2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8h6l2 10h4l2-10h6"/><path d="M10 18h4"/></svg><span>Excavaciones y zanjas</span></div><div class="mt t4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V5"/><path d="M3 5h18"/><path d="M6 5l3-3"/><path d="M17 5v6"/><rect x="15" y="11" width="4" height="3"/><path d="M3 21h6"/></svg><span>Izaje y grúas</span></div><div class="mt t1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="12" height="6" rx="1"/><path d="M15 13h3l3 4"/><circle cx="7" cy="19" r="2"/><circle cx="13" cy="19" r="2"/><path d="M6 11V7h6v4"/></svg><span>Maquinaria pesada</span></div><div class="mt t3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L5 13h6l-1 9 8-11h-6z"/></svg><span>Riesgo eléctrico</span></div><div class="mt t0"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Bloqueo y etiquetado (LOTO)</span></div><div class="mt t2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-3 2-4 2-6 1 1 2 2 2 3 1-2 1-5 1-7z"/></svg><span>Incendio y extintores</span></div><div class="mt t4"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M12 10v6M9 13h6M9 6V4h6v2"/></svg><span>Primeros auxilios</span></div><div class="mt t1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="13" cy="4" r="2"/><path d="M8 21l3-7 3 3v4M11 14l1-5 4 3 3-1M12 9l-4 2-2 3"/></svg><span>Plan de evacuación</span></div><div class="mt t3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6a4 4 0 0 0 5 5l-9 9a2 2 0 0 1-3-3l9-9a4 4 0 0 1-2-2z"/></svg><span>Herramientas</span></div><div class="mt t0"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="4" width="10" height="8" rx="1"/><path d="M5 20l3-8h8l3 8"/></svg><span>Manipulación de cargas</span></div><div class="mt t2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2" y="14" width="5" height="7" rx="2"/><rect x="17" y="14" width="5" height="7" rx="2"/></svg><span>Ruido y protección auditiva</span></div><div class="mt t4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10c0-3 4-5 8-5s8 2 8 5v3c0 4-4 6-8 6s-8-2-8-6z"/><path d="M9 12h6M9 15h6"/></svg><span>Polvo y protección respiratoria</span></div><div class="mt t1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M7 15h10"/></svg><span>Sustancias químicas</span></div><div class="mt t3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14"/></svg><span>Residuos de obra</span></div><div class="mt t0"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg><span>Golpe de calor</span></div><div class="mt t2"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg><span>Espacios confinados</span></div><div class="mt t4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15a8 8 0 0 1 16 0"/><path d="M2 15h20v2H2z"/><path d="M12 7v4"/></svg><span>EPP y señalización</span></div><div class="mt t1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l8-16 8 16z"/><path d="M12 10v4M12 17v.5"/></svg><span>Orden y limpieza (5S)</span></div></div>
+  </div>
+</div></section>
+
+<section class="band" id="charlas"><div class="wrap">
+  <div class="kick"><b>Charlas profesionales</b></div>
+  <h2>TOSUD S.A. cuida a sus trabajadores: en la obra y en todo lo que hace que la obra funcione</h2>
+  <p class="lede">Detrás de cada obra hay un depósito, un pañol, una cocina y una oficina central que la sostienen. Con el apoyo de la empresa, llevamos la capacitación formal a todos los sectores del depósito y a la oficina central, con charlas de la Coordinación de HyS junto con un técnico invitado. Son charlas participativas, con mucha ida y vuelta y una evaluación al final. También usamos ese espacio para escuchar a cada sector. En la mitad de las charlas, además, enseñamos a hacer RCP.</p>
+  <div class="grid" id="chk"></div>
+  <div class="talks" id="talks"></div>
+  <div class="chart">
+    <h3>Los dos grupos de electricistas de la empresa, capacitados en riesgo eléctrico</h3>
+    <div class="stu">
+      <figure class="shot"><img src="foto-electricos-rcp.webp" alt="Práctica de RCP con maniquí durante la capacitación de riesgo eléctrico" loading="lazy"><figcaption>Práctica de RCP como parte de la respuesta ante un accidente eléctrico.</figcaption></figure>
+      <figure class="shot"><img src="foto-electricos-grupo1.webp" alt="Electricistas con casco al cierre de la capacitación" loading="lazy"><figcaption>Grupo de instalaciones eléctricas de obra.</figcaption></figure>
+      <figure class="shot"><img src="foto-electricos-grupo2.webp" alt="Electricistas durante la capacitación en la oficina" loading="lazy"><figcaption>Grupo de mantenimiento eléctrico.</figcaption></figure>
+    </div>
+  </div>
+  <div class="ofi"><figure class="shot hero-vr"><img src="foto-oficina-vr.webp" alt="Charla de incendio en la oficina central: simulador de realidad virtual con matafuegos" loading="lazy"><figcaption>Oficina central: simulador de incendio con realidad virtual y práctica con matafuegos.</figcaption></figure><figure class="shot"><img src="foto-oficina-vr2.webp" alt="Simulador de uso de matafuegos en realidad virtual, con los pasos en pantalla" loading="lazy"><figcaption>Simulador de matafuegos: los pasos de uso, en realidad virtual.</figcaption></figure></div>
+  <div class="vr">
+    <div><figure class="shot" style="margin-bottom:12px"><img src="foto-cocina-grupo.webp" alt="Grupo del sector cocina después de la charla" loading="lazy" style="aspect-ratio:16/8;object-fit:cover;object-position:center 40%"><figcaption>El equipo de cocina, después de la charla.</figcaption></figure>
+    <div class="vrph" style="grid-template-columns:repeat(3,1fr);margin-bottom:12px"><figure class="shot"><img src="foto-cocina-vr3.webp" alt="Una asistente usa los lentes de realidad virtual frente a la proyección de la charla" loading="lazy" style="aspect-ratio:3/4"><figcaption>Experiencia con lentes de realidad virtual.</figcaption></figure><figure class="shot"><img src="foto-cocina-vr.webp" alt="Charla en el sector cocina con lentes de realidad virtual sobre la mesa" loading="lazy" style="aspect-ratio:3/4"><figcaption>Charla en el sector cocina, con lentes de realidad virtual.</figcaption></figure><figure class="shot"><img src="foto-cocina-guante.webp" alt="Un asistente se coloca el guante anticorte durante la práctica" loading="lazy"><figcaption>Práctica: colocación del guante anticorte.</figcaption></figure></div></div>
+    <div style="display:flex;flex-direction:column;gap:14px;justify-content:center">
+      <h3>Realidad virtual para vivir el riesgo sin correrlo</h3>
+      <p class="note">Hay lugares donde una práctica real no se puede hacer: espacios reducidos y con poca accesibilidad, como una oficina para probar un matafuegos o la cocina de la empresa. Para esos casos usamos realidad virtual: los asistentes viven la situación sin correr el riesgo. En la charla de incendio, el simulador se combinó con práctica con matafuegos.</p>
+      <div class="list"><div><span>Invitada en la capacitación de cocina</span><span>Melina Leiva</span></div><div><span>Sector cocina, a cargo de</span><span>Daniela Arias</span></div></div>
+    </div>
+  </div>
+</div></section>
+<section class="band" id="estudiantes"><div class="wrap">
+  <div class="kick"><b>Estudiantes en obra</b></div>
+  <h2>Abrimos la obra a los estudiantes</h2>
+  <p class="lede">Recibimos grupos de estudiantes: les hicimos una recorrida de obra y una capacitación de seguridad, para que vivan la experiencia de una obra real con los cuidados que exige.</p>
+  <div class="stu">
+    <figure class="shot"><img src="foto-estudiantes-obra.webp" alt="Grupo de estudiantes con casco durante la recorrida de obra" loading="lazy"><figcaption>Recorrida de obra, todos con casco.</figcaption></figure>
+    <figure class="shot"><img src="foto-estudiantes-oficina1.webp" alt="Estudiantes con cascos en la oficina de obra" loading="lazy"><figcaption>Capacitación previa en la oficina de obra.</figcaption></figure>
+    <figure class="shot"><img src="foto-estudiantes-oficina2.webp" alt="Grupo de estudiantes en la oficina de obra" loading="lazy"><figcaption>Cierre de la visita.</figcaption></figure>
+  </div>
+  <div class="stc"><div><span>01</span><b>Estudiantes de la Tecnicatura en Higiene y Seguridad</b></div><div><span>02</span><b>Estudiantes de Arquitectura</b></div></div>
+</div></section>
+<section class="band" id="actas"><div class="wrap">
+  <div class="kick"><b>Actas e inspecciones</b></div>
+  <h2>Menos actas de inspección y menos actas con infracciones que en 2025</h2>
+  <p class="lede">Comparamos las actas de inspección de Higiene y Seguridad de la Dirección General de Protección del Trabajo en nuestras obras, año contra año.</p>
+  <div class="acmp">
+    <div class="acx"><h3>Actas de inspección</h3><div class="acy"><div><span>2025</span><b>113</b></div><i>→</i><div class="now"><span>2026</span><b>89</b></div></div><div class="acb"><div><i style="width:100%"></i><span>2025</span></div><div><i class="n" style="width:78.8%"></i><span>2026</span></div></div><p class="acd">−24 actas · −21%</p></div>
+    <div class="acx neg"><h3>Actas con infracciones</h3><div class="acy"><div><span>2025</span><b>37</b></div><i>→</i><div class="now"><span>2026</span><b>26</b></div></div><div class="acb"><div><i style="width:100%"></i><span>2025</span></div><div><i class="n" style="width:70.3%"></i><span>2026</span></div></div><p class="acd">−11 actas · −30%</p></div>
+  </div>
+  <p class="note">Actas con infracciones: incluyen infracción, clausura, suspensión o faltante de documentación. Pasaron del 33% al 29% del total. No incluimos las actas de normativa laboral. 2026 incluye las actas registradas hasta el 18 de noviembre.</p>
+  <div class="chart acobra">
+    <div class="achd"><h3>Actas por obra</h3><div class="actab" role="tablist"><button data-y="2026" class="on">2026</button><button data-y="2025">2025</button></div></div>
+    <div class="leg"><span style="--c:var(--neg)">Con infracciones</span><span style="--c:#3376AA">Sin infracciones</span></div>
+    <div id="acrows"></div>
+    <p class="note">Solo las obras que tuvieron inspecciones en el año. Ordenadas por cantidad de actas.</p>
+  </div>
+</div></section>
+<section class="band" id="izaje"><div class="wrap">
+  <div class="kick"><b>Izaje y grúas</b></div>
+  <h2>Nuevos controles para cada maniobra de izaje</h2>
+  <p class="lede">Implementamos checklists propios para la grúa torre y para cada elemento de izaje. Los pusimos en marcha en conjunto con el área de Coordinación de Grúas, a cargo de Rodrigo Valdez. Si algo no está apto, no se usa: se avisa enseguida al jefe de obra, a la Coordinación de Obra y a la Coordinación de HyS.</p>
+  <div class="grid" id="izk"></div>
+  <div class="izflow">
+    <div><span>Grúa torre</span><b>Gruista + su coordinador</b><p>Control periódico de la grúa: estructura, cabina, dispositivos de seguridad, funcionamiento y prueba con carga.</p></div>
+    <div><span>Elementos de izaje</span><b>Eslingador + técnico de HyS</b><p>Inspección de fajas, grilletes, ahorcadores y cadenas, con criterio de baja para cada ítem.</p></div>
+    <div class="alert"><span>Si algo no está apto</span><b>Aviso inmediato</b><p>Al jefe de obra, a la Coordinación de Obra y a la Coordinación de HyS. Ante la duda, el elemento se marca como no apto.</p></div>
+  </div>
+  <div class="izdocs">
+    <figure class="doc big"><img src="doc-grua-torre.webp" alt="Checklist de grúa torre, control interno, con características del equipo y ítems por sector" loading="lazy"><figcaption>Checklist de grúa torre · 41 ítems en 9 grupos</figcaption></figure>
+    <div class="izstack">
+      <figure class="doc"><img src="doc-izaje-fajas.webp" alt="Checklist de inspección de fajas de tela" loading="lazy"><figcaption>Fajas de tela · 12 ítems</figcaption></figure>
+      <figure class="doc"><img src="doc-izaje-grilletes.webp" alt="Checklist de inspección de grilletes" loading="lazy"><figcaption>Grilletes · 12 ítems</figcaption></figure>
+      <figure class="doc"><img src="doc-izaje-ahorcadores.webp" alt="Checklist de inspección de ahorcadores de acero" loading="lazy"><figcaption>Ahorcadores de acero · 12 ítems</figcaption></figure>
+      <figure class="doc"><img src="doc-izaje-cadenas.webp" alt="Checklist de inspección de eslingas de cadena" loading="lazy"><figcaption>Eslingas de cadena · 12 ítems</figcaption></figure>
+    </div>
+  </div>
+  <div class="two" style="margin-top:40px;align-items:center">
+    <figure class="shot"><img src="foto-cajon-izaje.webp" alt="Cajón para guardar equipos de izaje con carteles de fajas, cadenas, arnés y ahorcadores y grilletes" loading="lazy" style="aspect-ratio:4/5;object-fit:cover;object-position:center 70%"><figcaption>Cajón de guardado de equipos de izaje, con un sector señalizado para cada elemento.</figcaption></figure>
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <h3>Un lugar para cada elemento de izaje</h3>
+      <p class="note">Sumamos un cajón para guardar fajas, cadenas, arneses, ahorcadores y grilletes. Así los cuidamos, prolongamos su vida útil y mejoramos su uso. Cada sector está identificado con su cartel.</p>
+      <figure class="shot"><img src="foto-gruistas-aula.webp" alt="Capacitación de grúa torre e izaje de cargas con gruistas, riggers y eslingadores" loading="lazy" style="aspect-ratio:16/9;object-fit:cover"><figcaption>Capacitación de grúa torre e izaje de cargas para gruistas, riggers y eslingadores.</figcaption></figure>
+    </div>
+  </div>
+</div></section>
+
+
+<section class="band" id="mejoras"><div class="wrap">
+  <div class="kick"><b>Mejoras y estandarización</b></div>
+  <h2>Una sola forma de hacer obra: el estándar TOSUD</h2>
+  <p class="lede">Con el fin de estandarizar nuestras obras, implementamos la metodología 5S y la sostenemos con controles y auditorías mensuales, para reforzar lo logrado y que todas nuestras obras se vean igual. Así, un operario que pasa de una obra a otra encuentra las mismas barandas, las mismas puertas, los mismos carteles y el mismo tablero de ingreso.</p>
+  <div class="mjduo"><figure class="mjhero"><img src="foto-mejoras-obra.webp" alt="Edificio TOSUD en construcción con grúas torre, bandejas de protección y cerramiento con cartel TOSUD" loading="lazy"><figcaption>Obra en altura con el estándar TOSUD: bandejas de protección, barandas y cerramiento con identidad de la empresa.</figcaption></figure><figure class="mjhero"><img src="foto-mej-13.webp" alt="Edificio en construcción con bandejas de protección y cartel TOSUD" loading="lazy"><figcaption>Bandejas de protección y cerramiento en una obra en altura.</figcaption></figure></div>
+  <div class="mjg"><div class="mjt"><span>01</span><h3>Protección de bordes</h3><p class="note">Estandarizamos las barandas electrosoldadas y pintadas de amarillo, con malla, en bordes de losa, frentes y subsuelos, y delimitamos los pasillos de circulación.</p></div><div class="mjf"><figure><img src="foto-mej-06.webp" alt="Baranda con malla naranja en borde de losa" loading="lazy"><figcaption>Barandas electrosoldadas y pintadas de amarillo en bordes de losa</figcaption></figure><figure><img src="foto-mej-05.webp" alt="Frente de obra con barandas en todos los pisos y grúa torre" loading="lazy"><figcaption>Frente completo protegido, piso por piso</figcaption></figure><figure><img src="foto-mej-08.webp" alt="Baranda con malla a lo largo de un frente de obra" loading="lazy"><figcaption>Baranda electrosoldada amarilla, continua en el perímetro</figcaption></figure><figure><img src="foto-mej-14.webp" alt="Pasillo de circulación delimitado con malla en subsuelo" loading="lazy"><figcaption>Pasillo de circulación delimitado en subsuelo</figcaption></figure></div></div>
+  <div class="mjg"><div class="mjt"><span>02</span><h3>Montacargas e izaje</h3><p class="note">Unificamos las puertas de montacargas: rojas, con número de piso, carga máxima y cartelería TOSUD. Las plataformas de descarga tienen baranda, borde señalizado y capacidad máxima a la vista.</p></div><div class="mjf"><figure><img src="foto-mej-10.webp" alt="Puerta roja de montacargas con carteles de carga máxima y advertencias" loading="lazy"><figcaption>Puerta de montacargas estandarizada</figcaption></figure><figure><img src="foto-mej-11.webp" alt="Puertas rojas de montacargas con trabajador con arnés" loading="lazy"><figcaption>Puertas de montacargas en cada piso</figcaption></figure><figure><img src="foto-mej-09.webp" alt="Plataforma de descarga con barandas, bordes amarillo y negro y carteles" loading="lazy"><figcaption>Plataforma de descarga señalizada</figcaption></figure></div></div>
+  <div class="mjg"><div class="mjt"><span>03</span><h3>Ingresos y control de acceso</h3><p class="note">TOSUD S.A. implementó el control de presentismo biométrico. Desde HyS estandarizamos los ingresos de todas las obras para que ese control se pueda cumplir: un mismo acceso, con cascos para visitas y un tablero de seguridad #HayEquipo con cartelería, extintor y camilla.</p></div><div class="mjf"><figure><img src="foto-mej-12.webp" alt="Tablero de seguridad HayEquipo en el ingreso con carteles, extintor y camilla" loading="lazy"><figcaption>Tablero #HayEquipo en el ingreso</figcaption></figure><figure><img src="foto-mej-02.webp" alt="Acceso a obra con control de presentismo biométrico y cascos para visitas" loading="lazy"><figcaption>Control de acceso y presentismo</figcaption></figure><figure><img src="foto-mej-04.webp" alt="Ingreso de obra con rampa con baranda y cartelera de seguridad" loading="lazy"><figcaption>Rampa con baranda y cartelera en el ingreso</figcaption></figure></div></div>
+  <div class="mjg"><div class="mjt"><span>04</span><h3>Circulación y señalización</h3><p class="note">Señalizamos palieres con número de piso, matafuegos, cartelera y tapas de pase. Hacia afuera, cuidamos a los vecinos: armamos una pasarela segura para la ciclovía frente a la obra.</p></div><div class="mjf"><figure><img src="foto-mej-03.webp" alt="Palier con número de piso, matafuegos, cartelera y tapa de pase señalizada" loading="lazy"><figcaption>Palier señalizado</figcaption></figure><figure><img src="foto-mej-01.webp" alt="Pasarela para ciclovía con cartelería TOSUD y flechas de sentido" loading="lazy"><figcaption>Pasarela para la ciclovía</figcaption></figure><figure><img src="foto-mej-15.webp" alt="Obrador con barandas en los módulos y obra delimitada" loading="lazy"><figcaption>Obrador con barandas y delimitación</figcaption></figure></div></div>
+</div></section>
+
+<section class="band" id="emergencias"><div class="wrap">
+  <div class="kick"><b>Emergencias y evacuación</b></div>
+  <h2>Cuatro simulacros al año en cada obra, junto con la capacitación</h2>
+  <p class="lede">Cada obra hace cuatro simulacros al año: dos de evacuación por incendio (enero y julio) y dos de evacuación por accidente (febrero y agosto), en los que practicamos cómo retirar a uno o varios accidentados por escalera o con la grúa y un canasto. Cada simulacro acompaña la capacitación del mismo tema que el cronograma dicta ese mes. Controlamos rigurosamente que se cumplieran.</p>
+  <div class="grid" id="emk"></div>
+  <h3 style="margin-top:36px">Simulacro de evacuación por accidente: rescate con camilla y canasto izado por grúa</h3>
+  <p class="note">Simulamos un accidentado en altura y lo retiramos paso a paso: señalización de la calle, preparación de la camilla, primera atención, sujeción al gancho de la grúa e izaje en canasto. Según la obra, la evacuación también puede hacerse por escalera.</p>
+  <div class="simg">
+    <figure><img src="foto-sim-1.webp" alt="Calle señalizada con conos y vallas frente a la obra durante el simulacro" loading="lazy"><figcaption><b>1</b> Señalizamos y liberamos la calle</figcaption></figure>
+    <figure><img src="foto-sim-2.webp" alt="Operarios con casco preparan la camilla en la vereda" loading="lazy"><figcaption><b>2</b> Preparamos la camilla y el equipo</figcaption></figure>
+    <figure><img src="foto-sim-3.webp" alt="Operarios con casco llevan la camilla hasta el lugar del accidentado en la losa" loading="lazy"><figcaption><b>3</b> Llegamos al lugar del accidentado</figcaption></figure>
+    <figure><img src="foto-sim-4.webp" alt="Operarios con casco asisten al accidentado simulado" loading="lazy"><figcaption><b>4</b> Primera atención e inmovilización</figcaption></figure>
+    <figure><img src="foto-sim-5.webp" alt="Accidentado simulado sujeto en la camilla y enganchado a la grúa" loading="lazy"><figcaption><b>5</b> Sujetamos la camilla al gancho de la grúa</figcaption></figure>
+    <figure><img src="foto-sim-6.webp" alt="Camilla izada por la grúa con el accidentado simulado" loading="lazy"><figcaption><b>6</b> Izamos y evacuamos con canasto</figcaption></figure>
+  </div>
+  <h3 style="margin-top:44px">Simulacro de evacuación por incendio</h3>
+  <ol class="incsteps"><li><b>Alarma</b><span>Suena la voz de alarma de incendio.</span></li><li><b>Roles</b><span>Cada grupo cumple su rol: uno corta la luz, otro conduce la evacuación según los roles de la obra.</span></li><li><b>Salida</b><span>Sale todo el personal de la obra, sin correr y sin volver atrás.</span></li><li><b>Punto de encuentro</b><span>Nos reunimos en la esquina más alejada de la obra.</span></li><li><b>Conteo</b><span>Contamos al personal y confirmamos que no quedó nadie adentro.</span></li></ol>
+  <div class="incgal">
+    <figure class="shot w"><img src="foto-inc-5.webp" alt="Gran cantidad de operarios con casco reunidos en una esquina, frente a la obra" loading="lazy"><figcaption>Punto de encuentro: todo el personal en la esquina más alejada de la obra.</figcaption></figure>
+    <figure class="shot "><img src="foto-inc-1.webp" alt="Encargado con chaleco controla al personal formado en una plaza" loading="lazy"><figcaption>Conteo del personal en el punto de encuentro.</figcaption></figure>
+    <figure class="shot "><img src="foto-inc-3.webp" alt="Personal de obra con casco y chaleco reunido en la vereda" loading="lazy"><figcaption>Personal reunido tras la evacuación.</figcaption></figure>
+    <figure class="shot "><img src="foto-inc-4.webp" alt="Operarios con casco y chaleco reunidos frente a una reja" loading="lazy"><figcaption>Cuadrilla en el punto de encuentro.</figcaption></figure>
+    <figure class="shot "><img src="foto-inc-7.webp" alt="Personal con casco y chaleco reunido en una plaza" loading="lazy"><figcaption>Personal en el punto de encuentro, en otra obra.</figcaption></figure>
+    <figure class="shot "><img src="foto-inc-6.webp" alt="Personal reunido en la calle después de evacuar la obra" loading="lazy"><figcaption>Personal reunido en la calle después de evacuar.</figcaption></figure>
+    <figure class="shot "><img src="foto-inc-2.webp" alt="Personal reunido frente al edificio de TOSUD" loading="lazy"><figcaption>Simulacro frente a un edificio de TOSUD.</figcaption></figure>
+  </div>
+  <div class="incplan">
+    <div>
+      <div class="kick"><b>Plan de acción para emergencias y evacuación</b></div>
+      <h3>Cada persona sabe qué hacer cuando suena la alarma</h3>
+      <p class="note">Nuestro plan define un grupo de emergencia con roles claros, que actúan todos al mismo tiempo. Además, el plan tiene procedimientos para 6 tipos de emergencia: amenaza de explosivos, accidente de trabajo, incendio, derrumbe, derrame y explosión.</p>
+      <div class="roles"><div><b>Director de evacuación</b><span>Ordena el desalojo y dirige al grupo de emergencia.</span></div><div><b>Jefe técnico</b><span>Corta los suministros de energía eléctrica y gas.</span></div><div><b>Jefe de seguridad</b><span>Llama a emergencias e impide el ingreso o reingreso de personas.</span></div><div><b>Encargados de piso o sector</b><span>Conducen a su personal al punto de reunión y hacen el recuento.</span></div><div><b>Brigadistas</b><span>Combaten el principio de incendio en los primeros momentos.</span></div></div>
+    </div>
+    <figure class="doc"><img src="doc-lideres-evacuacion.webp" alt="Cartel de líderes de evacuación de TOSUD con titulares y suplentes por sector y las 5 tareas del líder" loading="lazy"><figcaption>Cartel de líderes de evacuación por sector, con titular, suplente y las 5 tareas del líder. Quitamos los nombres por privacidad.</figcaption></figure>
+  </div>
+  <div class="pev">
+    <div class="pevt">
+      <div class="kick"><b>Planos de evacuación</b></div>
+      <h3>Un plano de evacuación en cada piso de cada obra</h3>
+      <p class="note">Implementamos planos de evacuación en todos los pisos de todas nuestras obras. Cada plano marca "usted está aquí", las rutas y salidas, la escalera, los matafuegos, la luz de emergencia, el pulsador de alarma, el punto de encuentro y los teléfonos de emergencia.</p>
+      <p class="note">Cada piso, además, está identificado con su cartel. Así, cualquier persona que esté en la obra sabe dónde está y por dónde salir.</p>
+    </div>
+    <figure class="pev1"><img src="plano-evac.webp" alt="Plano de evacuación TOSUD de un 4° piso con rutas, salidas y referencias" loading="lazy"><figcaption>Plano de evacuación de un piso, con rutas, salidas y referencias.</figcaption></figure>
+    <figure class="pev2"><img src="plano-pb.webp" alt="Columna en la escalera con cartel de planta baja y plano de evacuación de TOSUD" loading="lazy"><figcaption>Cartel de piso y plano junto a la escalera.</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band" id="documental"><div class="wrap">
+  <div class="kick"><b>Sistema documental</b></div>
+  <h2>TACOP: mejoramos y estandarizamos los documentos de todas las obras</h2>
+  <p class="lede">El TACOP (Tareas Administrativas Complementarias y Preventivas) es el sistema de TOSUD para ordenar y controlar la documentación de Higiene y Seguridad. En 2026 lo mejoramos: estandarizamos varios documentos, sumamos registros nuevos y armamos un instructivo para cada técnico que ingresa a obra. Así, cada obra carga lo mismo, en el mismo lugar y con el mismo criterio, y ante cualquier inspección tenemos la evidencia lista y verificable.</p>
+  <div class="tcflow">
+    <div><b>1</b><h3>Carga</h3><p>El técnico de la obra sube la documentación del mes vencido al servidor de HyS, del 1 al 5 de cada mes.</p></div>
+    <div><b>2</b><h3>Aviso formal</h3><p>Avisa por mail que el TACOP del mes está completo.</p></div>
+    <div><b>3</b><h3>Revisión</h3><p>La Coordinación de HyS revisa todo y hace la devolución con observaciones.</p></div>
+    <div><b>4</b><h3>Evaluación</h3><p>Fuera de plazo, sin aviso o incompleto: descuenta de 5 a 10 puntos en la evaluación del técnico.</p></div>
+  </div>
+  <div class="tck">
+    <div><span>Registros que controlamos por obra</span><p><em>27</em><i>→</i><b>34</b></p><small>Diciembre 2025 → noviembre 2026</small></div>
+    <div><span>Documentos presentados por mes, en promedio</span><p><em>2.208</em><i>→</i><b>2.933</b></p><small>+33% · 2025 → 2026</small></div>
+    <div><span>Documentos presentados en el año</span><p><em>26.500</em><i>→</i><b>32.264</b></p><small>2025 completo → 2026 de enero a noviembre</small></div>
+    <div><span>Cumplimiento documental</span><p><em>98,6%</em><i>→</i><b>97,0%</b></p><small>Con 7 registros más y 24% más documentos exigidos, en un mes menos</small></div>
+  </div>
+  <div class="two" style="margin-top:28px;align-items:start">
+    <div class="chart">
+      <h3>Documentos presentados por mes</h3>
+      <div class="leg"><span style="--c:#b9c7d6">2025</span><span style="--c:#002E5F">2026</span></div>
+      <div class="tcc"><div class="tcm"><div class="tcb"><i class="y5" style="height:44.9%" title="2025: 1,680 documentos"></i><i class="y6" style="height:57.9%" title="2026: 2169"></i></div><span>E</span></div><div class="tcm"><div class="tcb"><i class="y5" style="height:60.0%" title="2025: 2,246 documentos"></i><i class="y6" style="height:64.4%" title="2026: 2411"></i></div><span>F</span></div><div class="tcm"><div class="tcb"><i class="y5" style="height:66.9%" title="2025: 2,505 documentos"></i><i class="y6" style="height:74.7%" title="2026: 2797"></i></div><span>M</span></div><div class="tcm"><div class="tcb"><i class="y5" style="height:68.0%" title="2025: 2,545 documentos"></i><i class="y6" style="height:71.1%" title="2026: 2661"></i></div><span>A</span></div><div class="tcm"><div class="tcb"><i class="y5" style="height:55.9%" title="2025: 2,094 documentos"></i><i class="y6" style="height:71.6%" title="2026: 2681"></i></div><span>M</span></div><div class="tcm"><div class="tcb"><i class="y5" style="height:55.0%" title="2025: 2,057 documentos"></i><i class="y6" style="height:78.2%" title="2026: 2926"></i></div><span>J</span></div><div class="tcm"><div class="tcb"><i class="y5" style="height:67.5%" title="2025: 2,528 documentos"></i><i class="y6" style="height:73.8%" title="2026: 2762"></i></div><span>J</span></div><div class="tcm"><div class="tcb"><i class="y5" style="height:60.0%" title="2025: 2,244 documentos"></i><i class="y6" style="height:89.3%" title="2026: 3343"></i></div><span>A</span></div><div class="tcm"><div class="tcb"><i class="y5" style="height:60.9%" title="2025: 2,278 documentos"></i><i class="y6" style="height:91.6%" title="2026: 3428"></i></div><span>S</span></div><div class="tcm"><div class="tcb"><i class="y5" style="height:59.0%" title="2025: 2,210 documentos"></i><i class="y6" style="height:100.0%" title="2026: 3743"></i></div><span>O</span></div><div class="tcm"><div class="tcb"><i class="y5" style="height:53.7%" title="2025: 2,011 documentos"></i><i class="y6" style="height:89.3%" title="2026: 3343"></i></div><span>N</span></div><div class="tcm"><div class="tcb"><i class="y5" style="height:56.2%" title="2025: 2,102 documentos"></i><i class="y6" style="height:0.0%" title="2026: s/d"></i></div><span>D</span></div></div>
+      <p class="note">Suma de los documentos presentados por todas las obras en cada mes, según el TACOP. Diciembre 2026 todavía no se cargó.</p>
+    </div>
+    <div>
+      <h3>Lo que sumamos en 2026</h3>
+      <p class="note">Ampliamos el control con nuevos registros que hoy toda obra tiene que presentar. También separamos la inducción de las normas firmadas y sumamos el certificado de control de plagas.</p>
+      <div class="tcn"><span>Checklist de grúa torre y equipos de izaje</span><span>Checklists generales en obra</span><span>Control de disyuntores</span><span>Informe fotográfico para detección temprana</span><span>Informe de medianeras</span><span>Planes de evacuación</span><span>Registro de cumplimiento de la Res. 231/96</span><span>Datos de trabajadores en obra</span></div>
+    </div>
+  </div>
+</div></section>
+<section class="band" id="equipo"><div class="wrap">
+  <div class="kick"><b>Equipo y formación</b></div>
+  <h2>Un equipo que también se capacita</h2>
+  <p class="lede">Durante el año hicimos reuniones de equipo con un objetivo claro: estandarizar lineamientos para que todas las obras trabajen con el mismo criterio. Son espacios de escucha, donde cada técnico trae lo que vive en su obra, y de liderazgo, donde bajamos una misma forma de cuidar.</p>
+  <div class="grid" id="eqk"></div>
+  <div style="display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))">
+  <figure class="shot"><img src="foto-equipo-charla.webp" alt="Integrantes del equipo frente a una obra, después de una reunión de equipo" loading="lazy" style="aspect-ratio:4/3;object-fit:cover;object-position:center 60%"><figcaption>Reunión de equipo frente a la obra.</figcaption></figure>
+  <figure class="shot"><img src="foto-equipo-charla2.webp" alt="Integrantes del equipo dentro de una obra en construcción, durante una reunión de equipo" loading="lazy" style="aspect-ratio:4/3;object-fit:cover;object-position:center 70%"><figcaption>Reunión de equipo en obra.</figcaption></figure>
+  </div>
+  <div class="jv">
+    <div class="jvt">
+      <h3>Jornada verde: un equipo que se conoce, se cuida mejor</h3>
+      <p class="note">Cada técnico trabaja en su obra y durante el año casi no nos cruzamos. Por eso nuestra responsable organiza todos los años una jornada extendida al aire libre para conocernos y compartir, con foco en integración, motivación y liderazgo.</p>
+      <p class="qt2">“Nuestra sociedad es muy semejante a una bóveda de piedras: caería si no se sostuvieran unas a otras.”<cite>Séneca · Cartas a Lucilio, 95</cite></p>
+    </div>
+    <figure class="shot"><img src="foto-jornada-verde.webp" alt="Equipo de HyS reunido al aire libre en la jornada verde anual" loading="lazy" style="aspect-ratio:16/10;object-fit:cover"><figcaption>Jornada verde del equipo de HyS.</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band dark" id="desafios"><div class="wrap">
+  <div class="kick"><b>Desafíos 2027</b></div>
+  <h2 style="max-width:22ch">Hacia dónde vamos: ser la empresa constructora de referencia en Higiene y Seguridad</h2>
+  <p class="lede" style="color:#d5e0e8">Todo lo que hacemos tiene un mismo fin: mantener y cuidar nuestro capital humano. Lo que logramos en 2026 es el piso, no el techo.</p>
+  <div class="g2s"><div class="g2"><span class="g2n">01</span><h3>Procedimientos para cada tarea</h3><p>Todas las tareas con procedimientos estrictos y minuciosos.</p><em>Que nadie improvise cuando hay una vida en juego.</em></div><div class="g2"><span class="g2n">02</span><h3>Menos siniestralidad</h3><p>Seguir bajando los accidentes en todas nuestras obras.</p><em>Cada accidente que evitamos es alguien que vuelve sano a su casa.</em></div><div class="g2"><span class="g2n">03</span><h3>Residuos clasificados en obra</h3><p>Implementar la clasificación de residuos para cuidar el ambiente y el entorno que nos rodea.</p><em>Cuidar el entorno también es cuidar a las personas: a los vecinos, al barrio y a los que vienen.</em></div><div class="g2"><span class="g2n">04</span><h3>Más capacitación y conciencia</h3><p>Aumentar la capacitación y la concientización de todos los equipos.</p><em>La seguridad se aprende, y se aprende mejor cuando se entiende el porqué.</em></div><div class="g2"><span class="g2n">05</span><h3>Menos actas con infracciones</h3><p>Seguir bajando las actas con infracciones en las inspecciones.</p><em>Que cada inspector encuentre lo que nosotros vemos todos los días: obras en orden.</em></div><div class="g2 g2q"><p>“Si uno no sabe a qué puerto se dirige, ningún viento le es favorable.”</p><cite>Séneca · Cartas a Lucilio, 71</cite></div></div>
+  <p class="g2end">“El año que viene no queremos hacer más de lo mismo: queremos hacerlo mejor.”<cite>Higiene y Seguridad · TOSUD</cite></p>
+</div></section>
+
+<section id="cierre">
+  <div class="omos">
+    <figure class="ot" style="--d:0"><img src="obras/o00.webp" alt="Black Arce" loading="lazy"><figcaption>Black Arce</figcaption></figure><figure class="ot" style="--d:5"><img src="obras/o01.webp" alt="Depayser Reve" loading="lazy"><figcaption>Depayser Reve</figcaption></figure><figure class="ot" style="--d:10"><img src="obras/o02.webp" alt="Aberg Cobo" loading="lazy"><figcaption>Aberg Cobo</figcaption></figure><figure class="ot" style="--d:20"><img src="obras/o04.webp" alt="Donna Magna" loading="lazy"><figcaption>Donna Magna</figcaption></figure><figure class="ot" style="--d:25"><img src="obras/o05.webp" alt="Office 3" loading="lazy"><figcaption>Office 3</figcaption></figure><figure class="ot" style="--d:30"><img src="obras/o06.webp" alt="Lurix Residences" loading="lazy"><figcaption>Lurix Residences</figcaption></figure><figure class="ot" style="--d:3"><img src="obras/o07.webp" alt="In Lope de Vega" loading="lazy"><figcaption>In Lope de Vega</figcaption></figure><figure class="ot" style="--d:8"><img src="obras/o08.webp" alt="Working Ocampo II" loading="lazy"><figcaption>Working Ocampo II</figcaption></figure><figure class="ot" style="--d:13"><img src="obras/o09.webp" alt="Recoleta Grand Hotel" loading="lazy"><figcaption>Recoleta Grand Hotel</figcaption></figure><figure class="ot" style="--d:18"><img src="obras/o10.webp" alt="Black Newbery" loading="lazy"><figcaption>Black Newbery</figcaption></figure><figure class="ot" style="--d:23"><img src="obras/o11.webp" alt="Place Vendome" loading="lazy"><figcaption>Place Vendome</figcaption></figure><figure class="ot" style="--d:28"><img src="obras/o12.webp" alt="Depart" loading="lazy"><figcaption>Depart</figcaption></figure><figure class="ot" style="--d:1"><img src="obras/o13.webp" alt="Velvet Sucre" loading="lazy"><figcaption>Velvet Sucre</figcaption></figure><figure class="ot" style="--d:6"><img src="obras/o14.webp" alt="HAAUS I" loading="lazy"><figcaption>HAAUS I</figcaption></figure><figure class="ot" style="--d:11"><img src="obras/o15.webp" alt="Yardvert" loading="lazy"><figcaption>Yardvert</figcaption></figure><figure class="ot" style="--d:16"><img src="obras/o16.webp" alt="Furo BuenaVista" loading="lazy"><figcaption>Furo BuenaVista</figcaption></figure><figure class="ot wide" style="--d:21"><img src="obras/o17.webp" alt="Mirabilia Hype" loading="lazy"><figcaption>Mirabilia Hype</figcaption></figure><figure class="ot" style="--d:26"><img src="obras/o18.webp" alt="Black Sucre" loading="lazy"><figcaption>Black Sucre</figcaption></figure><figure class="ot" style="--d:31"><img src="obras/o19.webp" alt="JBJ 829 Studios" loading="lazy"><figcaption>JBJ 829 Studios</figcaption></figure><figure class="ot" style="--d:4"><img src="obras/o20.webp" alt="JN4016" loading="lazy"><figcaption>JN4016</figcaption></figure><figure class="ot" style="--d:9"><img src="obras/o21.webp" alt="De Pampa & De Alcorta" loading="lazy"><figcaption>De Pampa & De Alcorta</figcaption></figure><figure class="ot" style="--d:14"><img src="obras/o22.webp" alt="Ava Aguilar" loading="lazy"><figcaption>Ava Aguilar</figcaption></figure><figure class="ot" style="--d:19"><img src="obras/o23.webp" alt="Edificio Azcuenaga" loading="lazy"><figcaption>Edificio Azcuenaga</figcaption></figure><figure class="ot" style="--d:24"><img src="obras/o24.webp" alt="Complejo Dorrego Plaza" loading="lazy"><figcaption>Complejo Dorrego Plaza</figcaption></figure><figure class="ot" style="--d:29"><img src="obras/o25.webp" alt="Terre La Imprenta" loading="lazy"><figcaption>Terre La Imprenta</figcaption></figure><figure class="ot" style="--d:2"><img src="obras/o26.webp" alt="Azur Palermo" loading="lazy"><figcaption>Azur Palermo</figcaption></figure><figure class="ot" style="--d:7"><img src="obras/o27.webp" alt="Depayser Revellier" loading="lazy"><figcaption>Depayser Revellier</figcaption></figure><figure class="ot" style="--d:12"><img src="obras/o28.webp" alt="Echeverria MIL" loading="lazy"><figcaption>Echeverria MIL</figcaption></figure><figure class="ot" style="--d:17"><img src="obras/o29.webp" alt="Torre Cavallino" loading="lazy"><figcaption>Torre Cavallino</figcaption></figure><figure class="ot" style="--d:22"><img src="obras/o30.webp" alt="Nice Park" loading="lazy"><figcaption>Nice Park</figcaption></figure><figure class="ot" style="--d:27"><img src="obras/o31.webp" alt="Velvet Grand" loading="lazy"><figcaption>Velvet Grand</figcaption></figure><figure class="ot wide" style="--d:31"><img src="obras/o32.webp" alt="Black Arcos" loading="lazy"><figcaption>Black Arcos</figcaption></figure><figure class="ot" style="--d:32"><img src="obras/o33.webp" alt="Nic Olaguer" loading="lazy"><figcaption>Nic Olaguer</figcaption></figure><figure class="ot" style="--d:33"><img src="obras/o34.webp" alt="Donna Fiore" loading="lazy"><figcaption>Donna Fiore</figcaption></figure><figure class="ot" style="--d:34"><img src="obras/o35.webp" alt="HAAUS II" loading="lazy"><figcaption>HAAUS II</figcaption></figure><figure class="ot wide" style="--d:35"><img src="obras/o36.webp" alt="Central Acuña" loading="lazy"><figcaption>Central Acuña</figcaption></figure><figure class="ot" style="--d:36"><img src="obras/o37.webp" alt="MIT Palermo" loading="lazy"><figcaption>MIT Palermo</figcaption></figure>
+    <div class="oc">
+      <p class="okick">Higiene y Seguridad · TOSUD</p>
+      <p class="ofr">“Detrás de cada obra que se levanta hay personas que vuelven sanas a su casa. Ese es el edificio que más nos enorgullece.”</p>
+      <h2 class="ogr">Gracias</h2>
+      <p class="osub">A cada persona que hizo posible este año, en cada una de nuestras obras.</p>
+    </div>
+  </div>
+</section>
+<footer>Informe anual de gestión 2026 · Higiene y Seguridad · TOSUD S.A.</footer>
+
+<script>
+{
+// Todos los datos del informe. null = dato faltante.
+const D={
+  kpis:[["capacitaciones programadas",1800],["capacitaciones por obra",60],["obras con el mismo plan",30],["técnicos de HyS en las obras",32],["simulacros de evacuación por incendio (2 por obra)",60],["simulacros de evacuación por accidente (2 por obra)",60],["personas en charlas en el depósito y la oficina central",[136,'≈']],["temas específicos",79]],
+  resumen:[["Capacitaciones programadas en el año",1800],["Capacitaciones programadas por obra",60],["Temas en el cronograma anual",14],["Temas de capacitación específica",79],["Simulacros de evacuación por incendio",60],["Simulacros de evacuación por accidente",60],["Personas en charlas en todos los sectores del depósito y la oficina central",[136,'≈']],["Personas capacitadas",null],["Horas de capacitación",null],["Actas totales",null],["Actas positivas",null],["Actas negativas",null],["% positivas",null],["Desvíos cerrados",null],["Inspecciones de izaje",null],["Elementos de señalización",null],["Simulacros realizados",null],["Procedimientos codificados",null]],
+  // Cronograma anual 2026: tema y meses (0=enero)
+  crono:[["Inducción general de HyS",[0,6]],["Riesgos en demolición",[0,1,2,3,4,5,6,7,8,9,10,11]],["Riesgos en excavación",[0,1,2,3,4,5,6,7,8,9,10,11]],["Trabajo con hormigón",[1,3,7,9]],["Albañilería",[1,4,7,10]],["Riesgo eléctrico",[2,5,8,11]],["Uso de EPP y señalización",[2,4,8,10]],["Riesgo ergonómico",[2,8]],["Trabajo en altura",[0,3,6,9]],["Incendio y explosión",[0,6]],["Procedimiento ante accidentes",[1,7]],["Herramientas manuales y eléctricas",[4,10]],["Trabajo con andamios",[3,5,9,11]],["Balancines y silletas",[5,11]]],
+  esp:["Inducción específica por tarea y frente de obra", "Identificación de peligros y evaluación de riesgos", "Uso obligatorio, correcto y mantenimiento de EPP", "Señalización de seguridad en obra", "Orden y limpieza en obra", "Metodología 5S aplicada a obra", "Circulación interna de personas y vehículos", "Riesgos por interacción hombre–máquina", "Riesgos por movimiento de maquinaria pesada", "Vuelco de maquinaria", "Zonas de exclusión y áreas restringidas", "Trabajo en excavaciones y zanjas", "Derrumbes y desmoronamientos", "Apuntalamientos y entibaciones", "Caída de objetos desde altura", "Caída de personas a distinto nivel", "Caídas al mismo nivel", "Trabajo en altura", "Sistemas de protección contra caídas", "Uso de arnés y sistemas anticaídas", "Líneas de vida y puntos de anclaje", "Riesgos en andamios", "Montaje, uso y desmontaje de andamios", "Uso seguro de balancines y silletas", "Riesgos en plataformas elevadas", "Izaje y movimiento de cargas", "Uso de grúas, plumas y equipos de elevación", "Señalización y comunicación en izajes", "Carga máxima admisible", "Caída de cargas suspendidas", "Riesgos por atrapamientos", "Riesgos por aplastamientos", "Riesgos por golpes", "Riesgos por cortes", "Uso seguro de herramientas manuales", "Uso seguro de herramientas eléctricas", "Riesgos eléctricos", "Contacto directo e indirecto", "Uso de tableros eléctricos de obra", "Cables, prolongaciones y conexiones seguras", "Bloqueo y etiquetado de energía (LOTO)", "Riesgos por soldadura y oxicorte", "Chispas, radiación y quemaduras", "Riesgos de incendio y explosión", "Clasificación de fuegos", "Uso de extintores", "Almacenamiento de inflamables", "Trabajos en caliente", "Procedimiento ante incendio", "Plan de evacuación", "Primeros auxilios básicos", "Procedimiento ante accidentes e incidentes", "Comunicación de actos y condiciones inseguras", "Manipulación manual de cargas", "Riesgos ergonómicos", "Posturas forzadas", "Sobreesfuerzos", "Riesgo lumbar", "Uso de ayudas mecánicas", "Exposición a polvo (sílice)", "Uso de protección respiratoria", "Exposición a ruido", "Protección auditiva", "Vibraciones", "Exposición a agentes físicos", "Exposición a agentes químicos", "Almacenamiento y manipulación de sustancias peligrosas", "Gestión de residuos de obra", "Segregación y disposición de residuos", "Limpieza de frentes de trabajo", "Condiciones climáticas adversas (viento, lluvia, calor, frío)", "Golpe de calor- hidratacion", "Trabajo a la intemperie", "Espacios confinados", "Accesos y salidas seguras", "Trabajo nocturno", "Responsabilidades del trabajador en seguridad", "Cumplimiento de normas y procedimientos", "Prohibiciones generales en obra"],
+  fams:[["Altura y andamios", "Caídas, arnés, líneas de vida, andamios, balancines y plataformas", 11, "<path d=\"M12 4v10\"/><path d=\"M8 10l4 4 4-4\"/><path d=\"M4 20h16\"/><circle cx=\"12\" cy=\"3\" r=\"1\"/>"], ["Maquinaria, izaje y excavación", "Grúas, cargas suspendidas, maquinaria pesada y zanjas", 13, "<path d=\"M6 21V5\"/><path d=\"M3 5h18\"/><path d=\"M6 5l3-3\"/><path d=\"M17 5v6\"/><rect x=\"15\" y=\"11\" width=\"4\" height=\"3\"/><path d=\"M3 21h6\"/>"], ["Incendio y emergencias", "Soldadura, extintores, plan de evacuación y primeros auxilios", 12, "<path d=\"M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-3 2-4 2-6 1 1 2 2 2 3 1-2 1-5 1-7z\"/>"], ["Herramientas y ergonomía", "Golpes, cortes, atrapamientos, cargas manuales y posturas", 12, "<path d=\"M14 6a4 4 0 0 0 5 5l-9 9a2 2 0 0 1-3-3l9-9a4 4 0 0 1-2-2z\"/>"], ["Agentes y residuos", "Polvo de sílice, ruido, vibraciones, químicos y residuos", 11, "<path d=\"M9 3h6\"/><path d=\"M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3\"/><path d=\"M7 15h10\"/>"], ["Organización y normas", "Inducción, EPP, señalización, orden, 5S y responsabilidades", 9, "<path d=\"M4 16a8 8 0 0 1 16 0\"/><path d=\"M2 16h20v2H2z\"/><path d=\"M12 8v4\"/>"], ["Clima y entorno", "Calor, intemperie, espacios confinados, accesos y trabajo nocturno", 6, "<path d=\"M7 17a4 4 0 1 1 1-7.9A5 5 0 0 1 18 10a3.5 3.5 0 0 1 0 7z\"/><path d=\"M9 21l1-2M13 21l1-2\"/>"], ["Riesgo eléctrico", "Contactos, tableros, conexiones y bloqueo LOTO", 5, "<path d=\"M13 2L5 13h6l-1 9 8-11h-6z\"/>"]],
+  cumpl:[["Control 1.er semestre","obras al 100 %, parciales e incumplimientos"],["Control 2.º semestre","obras al 100 %, parciales e incumplimientos"],["Capacitaciones específicas dictadas","cantidad en el año"]],
+  meses:["Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic"],
+  actasMes:null, // [[pos,neg],... x12]
+  obras:null,    // [["Obra",pos,neg],...]
+  desvios:[["Desvíos detectados",null],["Desvíos cerrados",null],["Tiempo medio de cierre",null]],
+  charlas:[
+    ["Riesgo de incendio","Personal de oficina central","incendio",26,true],
+    ["Higiene y seguridad en cocina","Sector de viandas","cosina",40,true],
+    ["Ergonomía y manipulación de cargas","Operarios de pañol","ergonomia_panol",37,false],
+    ["Mantenimiento eléctrico","Personal de mantenimiento eléctrico, junto con la Coordinación de Mantenimiento Eléctrico","electricidad",39,false],
+    ["Instalación eléctrica","Personal de instalaciones eléctricas de obra","sector_electrico_obra",40,false],
+    ["Grúa torre e izaje de cargas","Gruistas, riggers, eslingadores y personal de obra","gruatorre",47,false],
+    ["Montacargas de obra","Personal de obra","montacargas_obra",30,false],
+    ["Seguridad en el bombeo de hormigón","Equipo de Bombas de Hormigón","bombeo_hormigon",36,false]],
+  pantallas:[["hys-inicio","Inicio","Los 5 módulos, Mis Auditorías, Reportes y Panel Admin"],["hys-auditoria911","Auditoría HyS","Dec. 911/96: 252 ítems en 34 categorías, con % de cumplimiento en vivo"],["hys-auditoria351","Auditoría Dec. 351/79","Versión industria: 85 ítems en 15 categorías"],["hys-5s","Auditoría 5S","100 ítems para pañol y obra"],["hys-fotografico","Informe fotográfico","Foto, riesgo y gravedad por colores en cada hallazgo"],["hys-reportes","Reportes","Indicadores por mes y falencias más frecuentes"]],
+  appfeat:["Auditoría HyS de construcción (Dec. 911/96) con 252 ítems en 34 categorías y descuento por gravedad: -2, -6 o -10 puntos.","Auditoría HyS de industria (Dec. 351/79) con 85 ítems en 15 categorías y el mismo sistema de puntaje.","Auditoría 5S con 100 ítems para pañol y obra en general.","Informe fotográfico con la cámara del celular: cada hallazgo se asocia a un riesgo del banco de ítems y lleva gravedad por colores.","Una visita (obra y fecha) une todos los módulos, y al terminar se envían todos los PDF juntos por mail.","Reportes mensuales con promedios por tipo de auditoría, hallazgos y falencias más frecuentes, descargables en PDF.","Ingreso con usuario (DNI) o mail, roles de usuario y panel de administración con todas las auditorías."],
+  tAntes:null,tAhora:null,
+  izaje:[["checklists nuevos: grúa torre y 4 elementos de izaje",5],["ítems de control en el checklist de grúa torre",41],["ítems de control en elementos de izaje",48]],
+  izajeL:[null,null,null],
+  senal:[["Elementos de señalización incorporados",null],["Obras señalizadas",null]],
+  emerg:[["Simulacros de evacuación por incendio",60],["Simulacros de evacuación por accidente",60],["Simulacros por obra al año",4],["Obras alcanzadas",30]],
+  simFotos:["Simulacro de incendio: evacuación","Simulacro de incendio: uso de extintores","Plano de evacuación"],
+  doc:[["Procedimientos codificados TOS-HYS",null],["Planillas actualizadas",null],["Obras con control TACOP",null]],
+  docL:[["Codificación unificada TOS-HYS","Formato del código"],["Lista Maestra","Cantidad de documentos"],["Control documental TACOP por obra","Obras alcanzadas"]],
+  sin:[["Accidentes",null,null],["Días perdidos",null,null],["Índice de frecuencia",null,null],["Índice de gravedad",null,null]],
+  equipo:[["Formación del equipo","Cursos realizados (por ejemplo, auditor ISO)"],["Incorporaciones","Quién se sumó y en qué rol"],["Propuesta","Por ejemplo, servicio de medicina laboral"]],
+  goals:[null,null,null,null]
+};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const gap=l=>`<span class="gap">Dato faltante: ${esc(l)}</span>`;
+const num=(v,l)=>{if(v==null)return gap(l);let pre='',suf='';if(Array.isArray(v)){pre=v[1];suf=v[2]||'';v=v[0]}return `${pre?`<span class="pre">${esc(pre)}</span>`:''}<span data-n="${+v}">${(+v).toLocaleString('es-AR')}</span>${suf?`<span class="pre">${esc(suf)}</span>`:''}`};
+const kgrid=(a,big)=>a.map(([l,v])=>`<div class="k${big?' big':''}"><span class="n">${num(v,l.toLowerCase())}</span><small>${esc(l)}</small></div>`).join('');
+const $=id=>document.getElementById(id)||document.createElement('div');
+
+$('links').innerHTML=[...document.querySelectorAll('section[id],header[id]')].map(s=>`<a href="#${s.id}">${esc(s.id==='portada'?'Portada':(s.querySelector('.kick b')?.textContent||'Inicio'))}</a>`).join('');
+$('kpis').innerHTML=kgrid(D.kpis);
+$('resumen').innerHTML=kgrid(D.resumen);
+$('capk').innerHTML=kgrid([["Capacitaciones programadas por obra en el año",60],["Capacitaciones programadas en todas las obras",1800],["Temas en el cronograma, repetidos a lo largo del año",14],["Temas de capacitación específica",79]],true);
+$('mx').innerHTML='<span></span>'+D.meses.map(m=>`<span>${m}</span>`).join('')+D.crono.map(([t,ms])=>`<b>${esc(t)}</b>`+D.meses.map((m,i)=>`<i class="${ms.includes(i)?'on':''}" title="${esc(t)}: ${ms.includes(i)?'se dicta':'no se dicta'} en ${m}"></i>`).join('')).join('');
+const full=["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
+$('resk').innerHTML=kgrid([["Personas capacitadas en rescate en altura",null],["Jornadas de práctica",null],["Equipo de brigadistas",null]]);
+$('chk').innerHTML=kgrid([["Personas que asistieron",[136,'≈']],["Asistentes promedio por charla",[17,'≈']],["De las charlas con práctica de RCP",[50,'','%']]],true);
+$('talks').innerHTML=D.charlas.map(([t,w,img,n,vr])=>`<article><img src="charla-${img}.webp" alt="Portada de la charla ${esc(t)}" loading="lazy"><h3>${esc(t)}</h3><p class="who">${esc(w)}</p><div class="tags"></div></article>`).join('');
+
+const ACTOBRA={"2025": [["Muñiz N° 855", 3, 6, 0], ["Santa Fe N° 2321", 3, 6, 0], ["Angel Gallardo N° 1010", 4, 3, 0], ["Sucre N° 706", 4, 3, 0], ["Bulnes N° 1220", 2, 5, 0], ["Lafinur N° 3126", 1, 6, 0], ["Luis Maria Campos 889", 1, 6, 0], ["Dorrego N° 1894", 0, 7, 0], ["Navarro N° 3520", 5, 1, 0], ["Cordoba N° 4779", 2, 4, 0], ["Franklin N° 741", 5, 0, 0], ["Amenabar N° 1514", 1, 4, 0], ["Acassuso N° 6685", 0, 5, 0], ["Las Heras N° 1725", 2, 2, 0], ["Av.Jorge Newbery N° 4020", 1, 3, 0], ["Larrazabal N° 728", 1, 3, 0], ["Sucre N° 865", 1, 3, 0], ["Acuña de Figueroa N° 1339", 0, 3, 0], ["Cordoba N° 4801", 0, 2, 0], ["Corvalan N° 1052", 0, 2, 0], ["Virrey Olaguer Y Feliu N° 2830", 1, 0, 0], ["11 de Septiembre", 0, 1, 0], ["Juan B. Justo N° 821", 0, 1, 0]], "2026": [["11 de Septiembre", 4, 9, 0], ["Franklin N° 741", 2, 8, 0], ["Santa Fe N° 2321", 2, 8, 0], ["Echeverria N° 1020", 4, 3, 0], ["Muñiz N° 855", 1, 6, 0], ["Larrazabal N° 728", 4, 2, 0], ["Arcos N° 1865", 2, 2, 0], ["Sucre N° 706", 2, 2, 0], ["Cerviño N° 3518", 1, 2, 0], ["Elcano-Mirabilia", 0, 3, 0], ["Lafinur N° 3126", 0, 3, 0], ["Cordoba N° 4779", 1, 1, 0], ["Sucre N° 865", 1, 1, 0], ["Av.Jorge Newbery N° 4020", 0, 2, 0], ["Bulnes N° 1220", 0, 2, 0], ["Cerviño N° 3618", 0, 2, 0], ["Dorrego N° 1894", 0, 2, 0], ["Cordoba N° 4801", 1, 0, 0], ["Acuña de Figueroa N° 1339", 1, 0, 0], ["Charlone N° 1274", 0, 1, 0], ["Amenabar N° 1514", 0, 1, 0], ["Diaz Velez", 0, 1, 0], ["Doblas N° 988", 0, 1, 0], ["Luis Maria Campos 889", 0, 1, 0]]};
+function acdraw(y){const L=ACTOBRA[y],mx=Math.max(...L.map(r=>r[1]+r[2]+r[3]));$('acrows').innerHTML=L.map(([o,n,p,l])=>`<div class="acr"><span>${esc(o)}</span><div class="st" style="width:${(n+p+l)/mx*100}%" title="${n} con infracciones, ${p} sin infracciones">${n?`<i style="flex:${n};background:var(--neg)"></i>`:''}${p?`<i style="flex:${p};background:#3376AA"></i>`:''}</div><b>${n+p+l}</b></div>`).join('');document.querySelectorAll('.actab button').forEach(b=>b.classList.toggle('on',b.dataset.y==y))}
+document.querySelectorAll('.actab button').forEach(b=>b.onclick=()=>acdraw(b.dataset.y));acdraw('2026');
+$('appk').innerHTML=kgrid([["Módulos de auditoría e informes",4],["Ítems de control en las auditorías",437],["Ítems de la auditoría HyS de construcción",252],["Ítems de la auditoría 5S",100]],true);
+$('phonerow').innerHTML=D.pantallas.map(([img,t,c])=>`<figure><div class="phone"><img src="${img}.webp" alt="AppHyS: ${esc(t)}" loading="lazy"></div><figcaption><b>${esc(t)}</b>${esc(c)}</figcaption></figure>`).join('');
+$('appfeat').innerHTML=D.appfeat.map(x=>`<li>${esc(x)}</li>`).join('');
+{const r=$('phonerow');const st=d=>{const w=r.querySelector('figure').offsetWidth+22;r.scrollBy({left:d*w,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};$('pprev').onclick=()=>st(-1);$('pnext').onclick=()=>st(1);r.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();st(1)}if(e.key==='ArrowLeft'){e.preventDefault();st(-1)}})}
+$('izk').innerHTML=kgrid(D.izaje);
+
+$('sek').innerHTML=kgrid(D.senal);
+$('emk').innerHTML=kgrid(D.emerg);
+
+
+
+$('sin').innerHTML=D.sin.map(([l])=>`<div class="row"><span>${esc(l)}</span><div style="display:flex;flex-direction:column;gap:4px"><div class="bar" style="height:14px"></div><div class="bar" style="height:14px"></div><span>${gap(l.toLowerCase()+' 2025 y 2026')}</span></div></div>`).join('');
+$('eqk').innerHTML=kgrid([["personas en el equipo de HyS",32],["obras activas en promedio en 2026",30]]);
+$('eql').innerHTML=D.equipo.map(([a,b])=>`<div><span>${esc(a)}</span>${gap(b)}</div>`).join('');
+
+
+{const cv=$('covervid');if(matchMedia('(prefers-reduced-motion:reduce)').matches){cv.removeAttribute('autoplay');cv.pause();cv.controls=true}else cv.play().catch(()=>{cv.controls=true})}
+const ba=$('ba');$('bax').addEventListener('input',e=>ba.style.setProperty('--x',e.target.value+'%'));
+
+// Números que se animan al llegar a la sección
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting||still)return;io.unobserve(e.target);const el=e.target,to=+el.dataset.n,t0=performance.now();
+  const f=t=>{const k=Math.min(1,(t-t0)/1200);el.textContent=Math.round(to*(1-(1-k)**3)).toLocaleString('es-AR');if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}),{threshold:.6});
+document.querySelectorAll('[data-n]').forEach(el=>io.observe(el));
+}
+
+{const m=document.querySelector('.omos');if(m){const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){m.classList.add('in');io.disconnect()}},{threshold:.15});io.observe(m)}}
+</script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portadas</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Manrope:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#002E5F;--navy2:#001F42;--blue:#005395;--sky:#3376AA;--gold:#C9A55C;--ice:#E8EEF5}
+*{box-sizing:border-box;margin:0}
+body{font-family:Manrope,system-ui,sans-serif;background:#111}
+.pc{position:relative;min-height:100svh;overflow:hidden;color:#fff;display:flex;flex-direction:column}
+.serif{font-family:Newsreader,Georgia,serif}
+.lg{width:clamp(120px,12vw,170px);height:auto;display:block}
+.tag{font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:600}
+.pre{font-weight:300;opacity:.65;font-size:.5em;vertical-align:.5em;margin-right:3px}
+.q{font-family:Newsreader,serif;font-style:italic;line-height:1.35}
+.q cite{display:block;font-family:Manrope;font-style:normal;font-size:11px;letter-spacing:.2em;text-transform:uppercase;margin-top:10px}
+
+/* A — campaña: foto a sangre */
+#A .bg{position:absolute;inset:0;background:url(foto-rescate-grupo.webp) center 40%/cover}
+#A .sh{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,31,66,.95) 0%,rgba(0,46,95,.82) 38%,rgba(0,46,95,.25) 75%,rgba(0,46,95,.1)),linear-gradient(0deg,rgba(0,24,52,.95) 0%,rgba(0,24,52,0) 40%)}
+#A .in{position:relative;flex:1;display:flex;flex-direction:column;padding:clamp(24px,4vw,56px) max(5vw,18px);gap:24px}
+#A .top{display:flex;justify-content:space-between;align-items:center;gap:20px}
+#A .top .tag{color:#cfdbe8}
+#A .mid{flex:1;display:flex;flex-direction:column;justify-content:center;gap:22px;max-width:780px}
+#A .bar{width:64px;height:3px;background:var(--gold)}
+#A h1{font-family:Manrope;font-weight:800;font-size:clamp(46px,7.4vw,118px);line-height:.92;letter-spacing:-.035em;text-transform:uppercase}
+#A h1 em{font-style:normal;color:var(--gold)}
+#A .sub{font-size:clamp(16px,1.5vw,20px);color:#dbe5ef;max-width:46ch;line-height:1.5}
+#A .q{font-size:clamp(17px,1.6vw,22px);color:#fff;max-width:40ch;border-left:2px solid var(--gold);padding-left:18px}
+#A .q cite{color:var(--gold)}
+#A .k{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid rgba(255,255,255,.3)}
+#A .k div{padding:18px 14px 0 0}
+#A .k b{display:block;font-size:clamp(30px,3.6vw,54px);font-weight:700;letter-spacing:-.03em;line-height:1}
+#A .k small{display:block;font-size:12.5px;color:#c4d3e3;margin-top:6px;line-height:1.35}
+
+/* B — memoria anual: split */
+#B{background:var(--navy);flex-direction:row;flex-wrap:wrap}
+#B .l{flex:1 1 560px;display:flex;flex-direction:column;padding:clamp(28px,4.5vw,64px) max(5vw,18px);gap:28px;background:linear-gradient(170deg,#00366F 0%,var(--navy) 45%,var(--navy2) 100%)}
+#B .r{flex:1 1 380px;position:relative;min-height:420px;background:url(foto-rescate-andamio.webp) center 30%/cover}
+#B .r::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,46,95,.55),rgba(0,46,95,0) 35%)}
+#B .r .cap{position:absolute;z-index:1;left:24px;bottom:22px;font-size:12px;color:#fff;background:rgba(0,31,66,.7);padding:8px 12px;border-left:2px solid var(--gold)}
+#B .yr{font-family:Newsreader;font-size:clamp(90px,13vw,200px);line-height:.8;color:transparent;-webkit-text-stroke:1.2px rgba(201,165,92,.85);letter-spacing:-.02em}
+#B h1{font-family:Newsreader;font-weight:400;font-size:clamp(40px,4.8vw,72px);line-height:1.02;letter-spacing:-.01em}
+#B h1 i{color:var(--gold)}
+#B .tag{color:var(--gold)}
+#B .q{font-size:clamp(17px,1.5vw,21px);color:#dfe8f1;max-width:44ch}
+#B .q cite{color:#9fb8d1}
+#B .k{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:auto;border-top:1px solid rgba(201,165,92,.5)}
+#B .k div{padding:16px 12px 14px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+#B .k b{display:block;font-family:Newsreader;font-weight:400;font-size:clamp(34px,3.6vw,56px);line-height:1}
+#B .k small{display:block;font-size:12.5px;color:#b9cbe0;margin-top:6px}
+
+/* C — número héroe + animación */
+#C{background:#F6F8FB;color:var(--navy)}
+#C .in{flex:1;display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(24px,4vw,64px);padding:clamp(28px,4.5vw,64px) max(5vw,18px);align-items:center}
+#C .tag{color:var(--blue)}
+#C .hero{font-family:Manrope;font-weight:800;font-size:clamp(90px,15vw,230px);line-height:.85;letter-spacing:-.06em;color:var(--navy)}
+#C .hero .pre{color:var(--sky);opacity:1}
+#C .hl{font-size:clamp(22px,2.3vw,34px);font-weight:600;line-height:1.2;max-width:22ch;letter-spacing:-.01em}
+#C .hl span{color:var(--blue)}
+#C .q{font-size:clamp(16px,1.4vw,20px);color:#2b4a6c;max-width:44ch;padding-top:18px;border-top:1px solid #cdd8e4}
+#C .q cite{color:var(--gold)}
+#C .vid{position:relative}
+#C video{width:100%;display:block;aspect-ratio:16/9;object-fit:cover;border-radius:4px;box-shadow:0 50px 90px -40px rgba(0,46,95,.55)}
+#C .vid::before{content:"";position:absolute;left:-14px;top:-14px;width:90px;height:90px;border-left:3px solid var(--gold);border-top:3px solid var(--gold)}
+#C .band{background:var(--navy);color:#fff;display:grid;grid-template-columns:repeat(6,1fr);padding:22px max(5vw,18px)}
+#C .band div{padding-right:12px;border-right:1px solid rgba(255,255,255,.15);padding-left:14px}
+#C .band div:first-child{padding-left:0}
+#C .band div:last-child{border:0}
+#C .band b{display:block;font-size:clamp(26px,2.8vw,42px);font-weight:700;letter-spacing:-.03em;line-height:1}
+#C .band small{display:block;font-size:12px;color:#bcd0e4;margin-top:6px}
+#C .lgc{display:flex;justify-content:space-between;align-items:center}
+.lg-navy{width:clamp(120px,12vw,170px)}
+
+@media(max-width:760px){
+ #A .k,#C .band{grid-template-columns:repeat(2,1fr);row-gap:14px}
+ #A .sh{background:linear-gradient(0deg,rgba(0,24,52,.97) 0%,rgba(0,46,95,.85) 55%,rgba(0,46,95,.4))}
+ #B .k{grid-template-columns:repeat(2,1fr)}
+ #C .in{grid-template-columns:1fr}
+ #C .band div{border:0;padding-left:0}
+}
+</style></head><body>
+
+<!-- A -->
+<header class="pc" id="A">
+ <div class="bg"></div><div class="sh"></div>
+ <div class="in">
+  <div class="top"><img class="lg" src="logo-blanco.png" alt="TOSUD"><span class="tag">Informe anual de gestión · Higiene y Seguridad</span></div>
+  <div class="mid">
+   <div class="bar"></div>
+   <h1>Cada obra.<br>Cada persona.<br><em>Cada día.</em></h1>
+   <p class="sub">HyS TOSUD 2026: un mismo estándar de seguridad para todas nuestras obras, sostenido con capacitación, simulacros y tecnología propia.</p>
+   <p class="q">“Somos lo que hacemos repetidamente. La excelencia, entonces, no es un acto, sino un hábito.”<cite>Will Durant, sobre la ética de Aristóteles</cite></p>
+  </div>
+  <div class="k">
+   <div><b><span class="pre">≈</span>1.800</b><small>capacitaciones programadas</small></div>
+   <div><b>60</b><small>capacitaciones por obra</small></div>
+   <div><b><span class="pre">≈</span>30</b><small>obras con el mismo plan</small></div>
+   <div><b><span class="pre">≈</span>60</b><small>simulacros de evacuación</small></div>
+   <div><b><span class="pre">≈</span>119</b><small>personas en charlas</small></div>
+   <div><b>79</b><small>temas específicos</small></div>
+  </div>
+ </div>
+</header>
+
+<!-- B -->
+<header class="pc" id="B">
+ <div class="l">
+  <img class="lg" src="logo-blanco.png" alt="TOSUD">
+  <div class="tag">Informe anual de gestión · Higiene y Seguridad</div>
+  <div class="yr">2026</div>
+  <h1>La seguridad<br>también se <i>construye.</i></h1>
+  <p class="q">“Somos lo que hacemos repetidamente. La excelencia, entonces, no es un acto, sino un hábito.”<cite>Will Durant, sobre la ética de Aristóteles</cite></p>
+  <div class="k">
+   <div><b><span class="pre">≈</span>1.800</b><small>capacitaciones programadas</small></div>
+   <div><b><span class="pre">≈</span>30</b><small>obras, un mismo plan</small></div>
+   <div><b><span class="pre">≈</span>60</b><small>simulacros</small></div>
+   <div><b>60</b><small>capacitaciones por obra</small></div>
+   <div><b><span class="pre">≈</span>119</b><small>personas en charlas</small></div>
+   <div><b>79</b><small>temas específicos</small></div>
+  </div>
+ </div>
+ <div class="r"><span class="cap">Capacitación en rescate en altura con brigadistas profesionales</span></div>
+</header>
+
+<!-- C -->
+<header class="pc" id="C">
+ <div class="in">
+  <div style="display:flex;flex-direction:column;gap:22px">
+   <img class="lg-navy" src="logo.png" alt="TOSUD">
+   <div class="tag">HyS TOSUD 2026 · Informe anual de gestión</div>
+   <div class="hero"><span class="pre">≈</span>1.800</div>
+   <p class="hl">capacitaciones programadas en el año. <span>En todas las etapas de la obra.</span></p>
+   <p class="q">“Somos lo que hacemos repetidamente. La excelencia, entonces, no es un acto, sino un hábito.”<cite>Will Durant, sobre la ética de Aristóteles</cite></p>
+  </div>
+  <div class="vid"><video src="obra-paso-a-paso.mp4" poster="obra-poster.webp" muted loop playsinline autoplay></video></div>
+ </div>
+ <div class="band">
+  <div><b>60</b><small>capacitaciones por obra</small></div>
+  <div><b><span class="pre">≈</span>30</b><small>obras</small></div>
+  <div><b><span class="pre">≈</span>60</b><small>simulacros</small></div>
+  <div><b><span class="pre">≈</span>119</b><small>personas en charlas</small></div>
+  <div><b>79</b><small>temas específicos</small></div>
+  <div><b>437</b><small>ítems de auditoría en AppHyS</small></div>
+ </div>
+</header>
+</body></html>
